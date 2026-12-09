@@ -51,6 +51,7 @@
   .pdf { background:#fff; color:var(--deep); border:2px solid var(--deep); }
   .test { background:var(--deep); color:#fff; border:2px solid var(--deep); }
   .screen { background:#16a34a; color:#fff; border:2px solid #16a34a; }
+  .record { background:#7c3aed; color:#fff; border:2px solid #7c3aed; }
   .claude { background:#fff7ed; color:#9a3412; border:2px solid #fdba74; }
   .empty { color:var(--mute); font-size:14px; padding:14px; background:#fff; border-radius:14px; border:1.5px dashed var(--line); }
   .legend { display:flex; gap:12px; flex-wrap:wrap; font-size:13px; color:var(--mute); margin:16px 0 0; }
@@ -91,7 +92,7 @@
    subject: 'math' | 'english' | 'history'
    group  : 화면에 묶어 보여 줄 칸 이름 (GROUPS 참고)
    grade  : '4-2' 처럼 학년-학기
-   links  : [종류, 주소] — 종류는 pdf / test / screen / claude
+   links  : [종류, 주소] — 종류는 pdf / test / screen / record / claude
    ─────────────────────────────────────────────── */
 const SUBJECTS = [
   { id:'all', label:'전체' },
@@ -128,7 +129,7 @@ const ITEMS = [
   { group:'math-concept', grade:'5-2', title:'5단원 직육면체', links:[['pdf',CN+'5-2_5단원_직육면체_개념노트.pdf'],['test',CN+'5-2_5단원_직육면체_개념백지테스트.pdf']] },
 
   // 수학 · 학습 관리표
-  { group:'math-tool', grade:'관리', title:'수학 학습 관리표', note:'교재 현황 · 주간 점검 · 단원별 오답 기록', links:[['screen','math/screen/수학_학습관리표.html']] },
+  { group:'math-tool', grade:'관리', title:'수학 학습 관리표', note:'교재 현황 · 주간 점검 · 단원별 오답 기록', links:[['record','math/screen/수학_학습관리표.html']] },
 
   // 수학 · 화면에서 풀기
   { group:'math-screen', grade:'5-1', title:'연산 기호 넣기 검산 계단', note:'1단원 자연수의 혼합 계산 · 15문제', links:[['screen','math/screen/5-1_자연수의혼합계산_연산기호넣기_검산계단.html']] },
@@ -148,7 +149,7 @@ const ITEMS = [
   { group:'history-claude', grade:'대화', title:'역사 인물과 대화하기', links:[['claude','https://claude.ai/artifact/FLfRXxncsAnWCpgb4SupPB']] },
 ];
 
-const LABEL = { pdf:'📄 개념노트 PDF', test:'✏️ 백지테스트', screen:'🖐 화면에서 풀기', claude:'Claude에서 열기' };
+const LABEL = { pdf:'📄 개념노트 PDF', test:'✏️ 백지테스트', screen:'🖐 화면에서 풀기', record:'📝 기록하기', claude:'Claude에서 열기' };
 const LABEL_PLAIN_PDF = '📄 PDF';
 
 let current = 'all';
