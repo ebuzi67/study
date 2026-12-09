@@ -13,7 +13,7 @@
   body { margin:0; background:var(--bg); color:var(--ink);
          font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif; }
   header { background:linear-gradient(135deg,#1e3a8a,#2563eb); color:#fff; padding:20px 16px 18px; }
-  header .in, .bar .in, main { max-width:1100px; margin:0 auto; }
+  header .in, .bar .in, main { max-width:1360px; margin:0 auto; }
   header h1 { margin:0; font-size:23px; }
   header p { margin:6px 0 0; opacity:.92; font-size:14px; line-height:1.5; }
   header a { color:#fff; }
@@ -28,7 +28,7 @@
   .desc { margin:0 0 12px; color:var(--mute); font-size:14px; line-height:1.55; }
   .card { background:#fff; border:1.5px solid var(--line); border-radius:14px; padding:12px; margin:10px 0; }
   .scroll { overflow-x:auto; }
-  table { border-collapse:collapse; width:100%; min-width:760px; font-size:14px; }
+  table { border-collapse:collapse; width:100%; min-width:1000px; font-size:14px; }
   th { background:var(--sky); color:var(--deep); font-weight:800; text-align:left; padding:8px 6px; white-space:nowrap;
        border-bottom:2px solid var(--line); }
   td { border-bottom:1px solid var(--line); padding:4px; vertical-align:top; }
@@ -37,7 +37,7 @@
     background:transparent; color:inherit; }
   td input:hover, td select:hover, td textarea:hover { border-color:var(--line); }
   td input:focus, td select:focus, td textarea:focus { outline:none; border-color:var(--blue); background:#fff; }
-  td textarea { resize:vertical; min-height:34px; }
+  td textarea { resize:none; min-height:34px; overflow:hidden; line-height:1.45; }
   td input[type=number] { text-align:center; }
   td input::placeholder, td textarea::placeholder { color:#c3cbd8; font-style:italic; }
   td.chk { text-align:center; }
@@ -95,7 +95,7 @@
     <h2>교재 현황</h2>
     <p class="desc">지금 푸는 교재를 한 줄씩 적어요. 상태가 바뀌면 바로 고쳐요.</p>
     <div class="card scroll"><table>
-      <thead><tr><th style="width:90px">과정</th><th style="width:230px"><button class="sortbtn" data-sort="books" title="교재 이름순으로 정렬">교재 <span>⇅</span></button></th><th style="width:80px">하는 곳</th>
+      <thead><tr><th style="width:120px">과정</th><th style="width:270px"><button class="sortbtn" data-sort="books" title="교재 이름순으로 정렬">교재 <span>⇅</span></button></th><th style="width:80px">하는 곳</th>
         <th style="width:130px">역할</th><th style="width:90px">상태</th><th>메모</th><th style="width:36px"></th></tr></thead>
       <tbody id="booksBody"></tbody>
     </table></div>
@@ -139,7 +139,7 @@
       판단 (문제 수 대비): ✗ 5% 이상 → 같은 단계 계속 · △ 10% 이상 → 검산·밑줄 습관 잡기 · 둘 다 그보다 적으면 다음 단계로
     </p>
     <div class="card scroll"><table>
-      <thead><tr><th style="width:100px">과정</th><th style="width:90px">난이도</th><th style="width:170px"><button class="sortbtn" data-sort="errors" title="교재 이름순으로 정렬">교재 <span>⇅</span></button></th><th style="width:150px">단원</th><th style="width:75px">문제 수</th>
+      <thead><tr><th style="width:100px">과정</th><th style="width:90px">난이도</th><th style="width:220px"><button class="sortbtn" data-sort="errors" title="교재 이름순으로 정렬">교재 <span>⇅</span></button></th><th style="width:190px">단원</th><th style="width:75px">문제 수</th>
         <th style="width:70px" class="tri">△</th><th style="width:70px" class="x">✗</th><th style="width:140px">△ 이유</th>
         <th style="width:70px">1~2주 뒤<br>다시 풀기</th><th style="width:130px">끝낸 날</th><th style="width:80px">하는 곳</th><th>메모</th><th style="width:36px"></th></tr></thead>
       <tbody id="errorsBody"></tbody>
@@ -253,6 +253,10 @@ function el(tag, attrs, kids) {
   (kids || []).forEach(k => e.appendChild(k));
   return e;
 }
+/* 메모 칸: 글이 길면 칸이 저절로 늘어나 전부 보여요 */
+function fitArea(t) { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; }
+function fitAll() { document.querySelectorAll('td textarea').forEach(fitArea); }
+window.addEventListener('resize', fitAll);
 function cellInput(row, key, opts) {
   opts = opts || {};
   let inp;
@@ -263,6 +267,7 @@ function cellInput(row, key, opts) {
     inp.value = row[key] || '';
   } else if (opts.area) {
     inp = el('textarea', { rows:'1' }); inp.value = row[key] || '';
+    inp.addEventListener('input', () => fitArea(inp));
   } else {
     inp = el('input', { type: opts.type || 'text' });
     if (opts.list) inp.setAttribute('list', opts.list);
@@ -295,6 +300,7 @@ function renderBooks() {
     cellInput(b, 'memo', { area:true }),
     delCell(S.books, i, renderBooks, '교재'),
   ])));
+  fitAll();
 }
 document.getElementById('addBook').onclick = () => { S.books.push({ grade:'', book:'', place:'', role:'', status:'진행 중', memo:'' }); save(); renderBooks(); };
 
@@ -354,6 +360,7 @@ function renderErrors() {
       delCell(S.errors, i, () => { renderErrors(); renderSummary(); }, '단원'),
     ]));
   });
+  fitAll();
 }
 document.getElementById('addError').onclick = () => {
   const last = S.errors[S.errors.length - 1];
@@ -429,6 +436,7 @@ document.querySelectorAll('.sortbtn').forEach(btn => btn.addEventListener('click
 document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === t));
   ['books', 'weekly', 'errors', 'backup'].forEach(id => document.getElementById('tab-' + id).classList.toggle('hidden', id !== t.dataset.tab));
+  fitAll();
 }));
 
 /* ── 백업 ── */
@@ -498,7 +506,7 @@ document.getElementById('resetAll').onclick = () => {
   S = blank(); save(); renderAll();
 };
 
-function renderAll() { renderBooks(); renderWeekly(); renderItems(); renderErrors(); renderSummary(); }
+function renderAll() { renderBooks(); renderWeekly(); renderItems(); renderErrors(); renderSummary(); fitAll(); }
 renderAll();
 </script>
 </body>
