@@ -103,6 +103,8 @@ const SUBJECTS = [
 const GROUPS = {
   'math-concept': { subject:'math', title:'수학 · 개념노트와 개념 백지테스트',
     desc:'개념노트로 뜻·예시·설명을 익힌 뒤, 백지테스트로 빈칸을 스스로 채워 봐요. 정답지는 백지테스트 PDF 맨 뒤에 있어요.' },
+  'math-tool':    { subject:'math', title:'수학 · 학습 관리표',
+    desc:'교재 진도, 주간 점검, 단원별 오답을 직접 적는 곳이에요. 적은 내용은 이 기기에만 저장되니, 가끔 백업해 두세요.' },
   'math-screen':  { subject:'math', title:'수학 · 화면에서 푸는 학습지',
     desc:'태블릿에서 바로 풀고 채점까지 되는 학습지예요.' },
   'math-problem': { subject:'math', title:'수학 · 개념과 문제 학습지 (PDF)',
@@ -124,6 +126,9 @@ const ITEMS = [
   { group:'math-concept', grade:'5-1', title:'6단원 다각형의 둘레와 넓이', links:[['pdf',CN+'5-1_6단원_다각형의둘레와넓이_개념노트.pdf'],['test',CN+'5-1_6단원_다각형의둘레와넓이_개념백지테스트.pdf']] },
   { group:'math-concept', grade:'5-2', title:'3단원 합동과 대칭', links:[['pdf',CN+'5-2_3단원_합동과대칭_개념노트.pdf'],['test',CN+'5-2_3단원_합동과대칭_개념백지테스트.pdf']] },
   { group:'math-concept', grade:'5-2', title:'5단원 직육면체', links:[['pdf',CN+'5-2_5단원_직육면체_개념노트.pdf'],['test',CN+'5-2_5단원_직육면체_개념백지테스트.pdf']] },
+
+  // 수학 · 학습 관리표
+  { group:'math-tool', grade:'관리', title:'수학 학습 관리표', note:'교재 현황 · 주간 점검 · 단원별 오답 기록', links:[['screen','math/screen/수학_학습관리표.html']] },
 
   // 수학 · 화면에서 풀기
   { group:'math-screen', grade:'5-1', title:'연산 기호 넣기 검산 계단', note:'1단원 자연수의 혼합 계산 · 15문제', links:[['screen','math/screen/5-1_자연수의혼합계산_연산기호넣기_검산계단.html']] },
