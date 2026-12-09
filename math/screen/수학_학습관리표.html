@@ -144,7 +144,7 @@
     <div class="btns"><button class="btn main" id="addError">＋ 단원 추가</button></div>
 
     <h2>교재별 요약</h2>
-    <p class="desc">위 기록을 교재별로 모은 거예요. 문제 수를 적은 단원은 오답률(%)로, 문제 수가 없으면 단원당 개수로 판단해요.</p>
+    <p class="desc">위 기록을 교재별로 모은 거예요. △·✗를 적은 단원만 모아요(아직 안 푼 단원은 빠져요). 문제 수를 적은 단원은 오답률(%)로, 문제 수가 없으면 단원당 개수로 판단해요.</p>
     <div class="card scroll"><table style="min-width:620px">
       <thead><tr><th>과정</th><th>난이도</th><th>교재</th><th>단원 수</th><th>문제 수</th><th class="tri">△ 합계 (오답률)</th><th class="x">✗ 합계 (오답률)</th><th>자주 나온 △ 이유</th><th>판단</th></tr></thead>
       <tbody id="summaryBody"></tbody>
@@ -362,6 +362,7 @@ function renderSummary() {
   const groups = {};
   S.errors.forEach(r => {
     if (!r.book && !r.grade) return;
+    if ((r.tri === '' || r.tri == null) && (r.x === '' || r.x == null)) return; // △·✗를 아직 안 적은 단원은 빼요
     const k = (r.grade || '') + '|' + (r.level || '') + '|' + (r.book || '');
     const g = groups[k] || (groups[k] = { grade:r.grade || '', level:r.level || '', book:r.book || '', n:0, tri:0, x:0, total:0, rTri:0, rX:0, nT:0, reasons:{} });
     g.n++; g.tri += +r.tri || 0; g.x += +r.x || 0;
