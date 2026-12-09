@@ -39,6 +39,7 @@
   td input:focus, td select:focus, td textarea:focus { outline:none; border-color:var(--blue); background:#fff; }
   td textarea { resize:vertical; min-height:34px; }
   td input[type=number] { text-align:center; }
+  td input::placeholder, td textarea::placeholder { color:#c3cbd8; font-style:italic; }
   td.chk { text-align:center; }
   td.chk input { width:20px; height:20px; margin-top:7px; }
   .del { border:0; background:none; color:#94a3b8; font-size:18px; cursor:pointer; padding:6px; }
@@ -135,7 +136,7 @@
       판단: ✗가 꾸준히 나오면 같은 단계 계속 · △만 많으면 검산·밑줄 습관 잡기 · △도 ✗도 거의 없으면 다음 단계로
     </p>
     <div class="card scroll"><table>
-      <thead><tr><th style="width:80px">과정</th><th style="width:170px">교재</th><th style="width:150px">단원</th>
+      <thead><tr><th style="width:100px">과정</th><th style="width:90px">난이도</th><th style="width:170px">교재</th><th style="width:150px">단원</th>
         <th style="width:70px" class="tri">△</th><th style="width:70px" class="x">✗</th><th style="width:140px">△ 이유</th>
         <th style="width:70px">1~2주 뒤<br>다시 풀기</th><th style="width:130px">끝낸 날</th><th style="width:80px">하는 곳</th><th>메모</th><th style="width:36px"></th></tr></thead>
       <tbody id="errorsBody"></tbody>
@@ -145,7 +146,7 @@
     <h2>교재별 요약</h2>
     <p class="desc">위 기록을 교재별로 모은 거예요. 단원당 평균으로 판단해요.</p>
     <div class="card scroll"><table style="min-width:620px">
-      <thead><tr><th>과정</th><th>교재</th><th>단원 수</th><th class="tri">△ 합계 (단원당)</th><th class="x">✗ 합계 (단원당)</th><th>자주 나온 △ 이유</th><th>판단</th></tr></thead>
+      <thead><tr><th>과정</th><th>난이도</th><th>교재</th><th>단원 수</th><th class="tri">△ 합계 (단원당)</th><th class="x">✗ 합계 (단원당)</th><th>자주 나온 △ 이유</th><th>판단</th></tr></thead>
       <tbody id="summaryBody"></tbody>
     </table></div>
   </section>
@@ -197,6 +198,7 @@
 /* 저장 열쇠 — 바꾸면 이전 기록을 못 찾아요 */
 const KEY = 'study-math-tracker-v1';
 const REASONS = ['', '계산 실수', '문제 잘못 읽음', '조건 놓침', '단위', '기타'];
+const LEVELS = ['', '개념', '응용', '유형', '연산', '준심화', '심화', '사고력'];
 const DEFAULT_ITEMS = [
   { q:'숙제 시간이 눈에 띄게 길어짐', act:'집 교재 분량부터 줄이기' },
   { q:'응용·준심화 교재 오답이 늘어남', act:'집 교재 분량부터 줄이기' },
@@ -208,8 +210,8 @@ const DEFAULT_ITEMS = [
 ];
 const BOOK_COLS  = ['grade','book','place','role','status','memo'];
 const BOOK_HEAD  = ['과정','교재','하는 곳','역할','상태','메모'];
-const ERR_COLS   = ['grade','book','unit','tri','x','reason','redo','date','place','memo'];
-const ERR_HEAD   = ['과정','교재','단원','첫 풀이 오답(△)','다시 풀어도 오답(✗)','△ 이유','1~2주 뒤 다시 풀기','끝낸 날','하는 곳','메모'];
+const ERR_COLS   = ['grade','level','book','unit','tri','x','reason','redo','date','place','memo'];
+const ERR_HEAD   = ['과정','난이도','교재','단원','첫 풀이 오답(△)','다시 풀어도 오답(✗)','△ 이유','1~2주 뒤 다시 풀기','끝낸 날','하는 곳','메모'];
 
 let canStore = true;
 function blank() { return { books:[], errors:[], weeks:{}, items: DEFAULT_ITEMS.map(i => ({...i})) }; }
@@ -276,8 +278,8 @@ function renderBooks() {
   const body = document.getElementById('booksBody'); body.innerHTML = '';
   if (!S.books.length) body.appendChild(el('tr', null, [el('td', { colspan:'7', class:'desc', text:'아직 적은 교재가 없어요. 아래 ＋ 교재 추가를 눌러요.' })]));
   S.books.forEach((b, i) => body.appendChild(el('tr', null, [
-    cellInput(b, 'grade', { list:'gradeList', placeholder:'5-1' }),
-    cellInput(b, 'book', { list:'bookList', placeholder:'교재 이름' }),
+    cellInput(b, 'grade', { list:'gradeList', placeholder:'예: 5-1' }),
+    cellInput(b, 'book', { list:'bookList', placeholder:'예: 쎈B' }),
     cellInput(b, 'place', { select:['', '학원', '집'] }),
     cellInput(b, 'role', { list:'roleList' }),
     cellInput(b, 'status', { select:['시작 전', '진행 중', '완료'] }),
@@ -323,13 +325,14 @@ document.getElementById('addItem').onclick = () => { S.items.push({ q:'', act:''
 /* ── 단원별 오답 기록 ── */
 function renderErrors() {
   const body = document.getElementById('errorsBody'); body.innerHTML = '';
-  if (!S.errors.length) body.appendChild(el('tr', null, [el('td', { colspan:'11', class:'desc', text:'단원이 끝나면 한 줄씩 적어요. 맞은 문제는 안 적어도 돼요.' })]));
+  if (!S.errors.length) body.appendChild(el('tr', null, [el('td', { colspan:'12', class:'desc', text:'단원이 끝나면 한 줄씩 적어요. 맞은 문제는 안 적어도 돼요.' })]));
   S.errors.forEach((r, i) => {
     const redo = el('input', { type:'checkbox' }); redo.checked = !!r.redo;
     redo.addEventListener('change', () => { r.redo = redo.checked; save(); });
     body.appendChild(el('tr', null, [
-      cellInput(r, 'grade', { list:'gradeList', placeholder:'5-1', after: renderSummary }),
-      cellInput(r, 'book', { list:'bookList', placeholder:'교재 이름', after: renderSummary }),
+      cellInput(r, 'grade', { list:'gradeList', placeholder:'예: 5-1', after: renderSummary }),
+      cellInput(r, 'level', { select: LEVELS, after: renderSummary }),
+      cellInput(r, 'book', { list:'bookList', placeholder:'예: 쎈B', after: () => { fillLevel(r); renderSummary(); } }),
       cellInput(r, 'unit', { placeholder:'예: 5단원 직육면체' }),
       cellInput(r, 'tri', { type:'number', after: renderSummary }),
       cellInput(r, 'x', { type:'number', after: renderSummary }),
@@ -344,22 +347,27 @@ function renderErrors() {
 }
 document.getElementById('addError').onclick = () => {
   const last = S.errors[S.errors.length - 1];
-  S.errors.push({ grade: last ? last.grade : '', book: last ? last.book : '', unit:'', tri:'', x:'', reason:'', redo:false,
+  S.errors.push({ grade: last ? last.grade : '', level: last ? (last.level || '') : '', book: last ? last.book : '', unit:'', tri:'', x:'', reason:'', redo:false,
                   date: ymd(new Date()), place: last ? last.place : '', memo:'' });
   save(); renderErrors(); renderSummary();
 };
+function fillLevel(r) {
+  if (r.level || !r.book) return;
+  const prev = S.errors.find(o => o !== r && o.book === r.book && o.level);
+  if (prev) { r.level = prev.level; save(); renderErrors(); }
+}
 function renderSummary() {
   const body = document.getElementById('summaryBody'); body.innerHTML = '';
   const groups = {};
   S.errors.forEach(r => {
     if (!r.book && !r.grade) return;
-    const k = (r.grade || '') + '|' + (r.book || '');
-    const g = groups[k] || (groups[k] = { grade:r.grade || '', book:r.book || '', n:0, tri:0, x:0, reasons:{} });
+    const k = (r.grade || '') + '|' + (r.level || '') + '|' + (r.book || '');
+    const g = groups[k] || (groups[k] = { grade:r.grade || '', level:r.level || '', book:r.book || '', n:0, tri:0, x:0, reasons:{} });
     g.n++; g.tri += +r.tri || 0; g.x += +r.x || 0;
     if (r.reason) g.reasons[r.reason] = (g.reasons[r.reason] || 0) + 1;
   });
-  const rows = Object.values(groups).sort((a, b) => (a.grade + a.book).localeCompare(b.grade + b.book, 'ko'));
-  if (!rows.length) { body.appendChild(el('tr', null, [el('td', { colspan:'7', class:'desc', text:'기록이 쌓이면 여기에 교재별로 모여요.' })])); return; }
+  const rows = Object.values(groups).sort((a, b) => (a.grade + '|' + LEVELS.indexOf(a.level) + '|' + a.book).localeCompare(b.grade + '|' + LEVELS.indexOf(b.level) + '|' + b.book, 'ko'));
+  if (!rows.length) { body.appendChild(el('tr', null, [el('td', { colspan:'8', class:'desc', text:'기록이 쌓이면 여기에 교재별로 모여요.' })])); return; }
   rows.forEach(g => {
     const tAvg = g.tri / g.n, xAvg = g.x / g.n;
     const top = Object.entries(g.reasons).sort((a, b) => b[1] - a[1])[0];
@@ -368,7 +376,7 @@ function renderSummary() {
     else if (tAvg >= 2) { judge = '실수 줄이기 (검산·밑줄)'; cls = 'habit'; }
     else { judge = '다짐 → 다음 단계 가능'; cls = 'up'; }
     body.appendChild(el('tr', null, [
-      el('td', { text: g.grade }), el('td', { text: g.book }), el('td', { text: g.n + '개' }),
+      el('td', { text: g.grade || '—' }), el('td', { text: g.level || '—' }), el('td', { text: g.book }), el('td', { text: g.n + '개' }),
       el('td', { class:'tri', text: `${g.tri} (${tAvg.toFixed(1)})` }), el('td', { class:'x', text: `${g.x} (${xAvg.toFixed(1)})` }),
       el('td', { text: top ? top[0] : '—' }), el('td', null, [el('span', { class:'judge ' + cls, text: judge })]),
     ]));
@@ -429,8 +437,12 @@ document.querySelectorAll('[data-csv-in]').forEach(inp => inp.addEventListener('
   f.text().then(text => {
     const rows = parseCSV(text); if (rows.length < 2) { alert('CSV에 내용이 없어요.'); return; }
     const cols = t === 'books' ? BOOK_COLS : ERR_COLS;
+    const heads = t === 'books' ? BOOK_HEAD : ERR_HEAD;
+    const hdr = rows[0].map(h => h.trim());
+    const idx = cols.map((c, i) => hdr.indexOf(heads[i]));
+    const byName = idx.filter(x => x >= 0).length >= 2;
     const add = rows.slice(1).map(r => {
-      const o = {}; cols.forEach((c, i) => { o[c] = (r[i] || '').trim(); });
+      const o = {}; cols.forEach((c, i) => { const j = byName ? idx[i] : i; o[c] = j >= 0 ? (r[j] || '').trim() : ''; });
       if (t === 'errors') { o.tri = o.tri === '' ? '' : parseInt(o.tri, 10) || 0; o.x = o.x === '' ? '' : parseInt(o.x, 10) || 0; o.redo = /^(o|O|true|TRUE|✓|v|V|1)$/.test(o.redo); }
       return o;
     });

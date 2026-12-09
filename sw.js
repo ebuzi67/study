@@ -2,7 +2,7 @@
 // - 목록 화면과 화면용 학습지는 미리 저장해 두어 인터넷이 끊겨도 열려요.
 // - PDF는 한 번 연 것만 저장해 둬요 (모두 미리 받으면 용량이 커서).
 // 학습지를 추가하거나 고치면 VERSION 숫자를 하나 올려요.
-const VERSION = 4;
+const VERSION = 5;
 const PREFIX = 'study-';
 const CACHE = `${PREFIX}v${VERSION}`;
 const FILES = [
