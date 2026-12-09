@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>우리 집 학습지 모음</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { --deep:#1e3a8a; --blue:#2563eb; --sky:#e0ecff; --bg:#f3f7ff; --line:#d5e0f2; --ink:#1f2937; --mute:#64748b; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif; }
+  header { background:linear-gradient(135deg,#1e3a8a,#2563eb); color:#fff; padding:26px 20px 22px; }
+  header .in { max-width:900px; margin:0 auto; }
+  header h1 { margin:0; font-size:26px; }
+  header p { margin:6px 0 0; opacity:.9; font-size:15px; }
+  .bar { position:sticky; top:0; z-index:5; background:#fff; border-bottom:1px solid var(--line); }
+  .bar .in { max-width:900px; margin:0 auto; padding:10px 16px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .tab { border:2px solid var(--blue); background:#fff; color:var(--blue); font:inherit; font-weight:700;
+         padding:7px 16px; border-radius:999px; cursor:pointer; font-size:15px; }
+  .tab.on { background:var(--blue); color:#fff; }
+  .search { margin-left:auto; flex:1; min-width:160px; max-width:260px; font:inherit; font-size:15px;
+            padding:8px 12px; border:2px solid var(--line); border-radius:999px; }
+  main { max-width:900px; margin:0 auto; padding:8px 16px 48px; }
+  h2 { margin:28px 0 4px; font-size:20px; color:var(--deep); }
+  .desc { margin:0 0 12px; color:var(--mute); font-size:14px; line-height:1.5; }
+  .list { display:grid; gap:10px; }
+  .item { background:#fff; border:1.5px solid var(--line); border-radius:14px; padding:12px 14px;
+          display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .grade { flex:none; background:var(--sky); color:var(--deep); font-weight:800; font-size:14px;
+           border-radius:10px; padding:6px 10px; min-width:52px; text-align:center; }
+  .name { flex:1; min-width:180px; }
+  .name b { display:block; font-size:16px; }
+  .name small { color:var(--mute); font-size:13px; }
+  .btns { display:flex; gap:6px; flex-wrap:wrap; }
+  .btns a { text-decoration:none; font-weight:700; font-size:14px; padding:8px 12px; border-radius:10px; white-space:nowrap; }
+  .pdf { background:#fff; color:var(--deep); border:2px solid var(--deep); }
+  .test { background:var(--deep); color:#fff; border:2px solid var(--deep); }
+  .screen { background:#16a34a; color:#fff; border:2px solid #16a34a; }
+  .claude { background:#fff7ed; color:#9a3412; border:2px solid #fdba74; }
+  .empty { color:var(--mute); font-size:14px; padding:14px; background:#fff; border-radius:14px; border:1.5px dashed var(--line); }
+  .legend { display:flex; gap:12px; flex-wrap:wrap; font-size:13px; color:var(--mute); margin:16px 0 0; }
+  .legend span::before { content:""; display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px; vertical-align:-1px; }
+  .legend .l1::before { border:2px solid var(--deep); }
+  .legend .l2::before { background:var(--deep); }
+  .legend .l3::before { background:#16a34a; }
+  .legend .l4::before { background:#fdba74; }
+  footer { max-width:900px; margin:0 auto; padding:0 16px 40px; color:var(--mute); font-size:13px; }
+  @media print { .bar, footer { display:none; } }
+</style>
+</head>
+<body>
+<header><div class="in">
+  <h1>📚 우리 집 학습지 모음</h1>
+  <p>과목을 고르고, 인쇄할 땐 PDF · 태블릿으로 풀 땐 화면에서 풀기를 눌러요.</p>
+</div></header>
+
+<div class="bar"><div class="in" id="tabs">
+  <input class="search" id="q" type="search" placeholder="🔍 단원·제목 찾기">
+</div></div>
+
+<main id="main"></main>
+
+<footer>
+  <div class="legend">
+    <span class="l1">PDF (인쇄용)</span><span class="l2">백지테스트</span><span class="l3">화면에서 풀기</span><span class="l4">Claude에서 열기 (엄마 계정 로그인 필요)</span>
+  </div>
+</footer>
+
+<script>
+/* ───────────────────────────────────────────────
+   학습지 목록 — 새 학습지는 여기에 한 줄씩 추가해요.
+   subject: 'math' | 'english' | 'history'
+   group  : 화면에 묶어 보여 줄 칸 이름 (GROUPS 참고)
+   grade  : '4-2' 처럼 학년-학기
+   links  : [종류, 주소] — 종류는 pdf / test / screen / claude
+   ─────────────────────────────────────────────── */
+const SUBJECTS = [
+  { id:'all', label:'전체' },
+  { id:'math', label:'수학' },
+  { id:'english', label:'영어' },
+  { id:'history', label:'역사' },
+];
+
+const GROUPS = {
+  'math-concept': { subject:'math', title:'수학 · 개념노트와 개념 백지테스트',
+    desc:'개념노트로 뜻·예시·설명을 익힌 뒤, 백지테스트로 빈칸을 스스로 채워 봐요. 정답지는 백지테스트 PDF 맨 뒤에 있어요.' },
+  'math-screen':  { subject:'math', title:'수학 · 화면에서 푸는 학습지',
+    desc:'태블릿에서 바로 풀고 채점까지 되는 학습지예요.' },
+  'math-problem': { subject:'math', title:'수학 · 개념과 문제 학습지 (PDF)',
+    desc:'개념 정리와 문제가 함께 있는 인쇄용 학습지예요.' },
+  'math-claude':  { subject:'math', title:'수학 · 기록과 관리 (Claude)',
+    desc:'기록이 Claude에 저장되는 도구예요. 엄마 계정으로 로그인한 기기에서 열려요.' },
+  'english-screen': { subject:'english', title:'영어 · 리드온150 학습지',
+    desc:'영어학원 교재 EiE Read On 150에 맞춘 학습지예요.' },
+  'history-claude': { subject:'history', title:'역사',
+    desc:'역사 학습 자료예요. 새 학습지를 만들면 여기에 쌓여요.' },
+};
+
+const CN = 'math/concept-notes/';
+const ITEMS = [
+  // 수학 · 개념노트 + 백지테스트
+  { group:'math-concept', grade:'3-1', title:'2단원 평면도형', links:[['pdf',CN+'3-1_2단원_평면도형_개념노트.pdf'],['test',CN+'3-1_2단원_평면도형_개념백지테스트.pdf']] },
+  { group:'math-concept', grade:'4-1', title:'4단원 평면도형의 이동', links:[['pdf',CN+'4-1_4단원_평면도형의이동_개념노트.pdf'],['test',CN+'4-1_4단원_평면도형의이동_개념백지테스트.pdf']] },
+  { group:'math-concept', grade:'4-2', title:'2단원 삼각형', links:[['pdf',CN+'4-2_2단원_삼각형_개념노트.pdf'],['test',CN+'4-2_2단원_삼각형_개념백지테스트.pdf']] },
+  { group:'math-concept', grade:'4-2', title:'4단원 사각형', links:[['pdf',CN+'4-2_4단원_사각형_개념노트.pdf'],['test',CN+'4-2_4단원_사각형_개념백지테스트.pdf']] },
+  { group:'math-concept', grade:'4-2', title:'6단원 다각형', links:[['pdf',CN+'4-2_6단원_다각형_개념노트.pdf'],['test',CN+'4-2_6단원_다각형_개념백지테스트.pdf']] },
+  { group:'math-concept', grade:'5-1', title:'6단원 다각형의 둘레와 넓이', links:[['pdf',CN+'5-1_6단원_다각형의둘레와넓이_개념노트.pdf'],['test',CN+'5-1_6단원_다각형의둘레와넓이_개념백지테스트.pdf']] },
+  { group:'math-concept', grade:'5-2', title:'3단원 합동과 대칭', links:[['pdf',CN+'5-2_3단원_합동과대칭_개념노트.pdf'],['test',CN+'5-2_3단원_합동과대칭_개념백지테스트.pdf']] },
+  { group:'math-concept', grade:'5-2', title:'5단원 직육면체', links:[['pdf',CN+'5-2_5단원_직육면체_개념노트.pdf'],['test',CN+'5-2_5단원_직육면체_개념백지테스트.pdf']] },
+
+  // 수학 · 화면에서 풀기
+  { group:'math-screen', grade:'5-1', title:'연산 기호 넣기 검산 계단', note:'1단원 자연수의 혼합 계산 · 15문제', links:[['screen','math/screen/5-1_자연수의혼합계산_연산기호넣기_검산계단.html']] },
+  { group:'math-screen', grade:'5-2', title:'직육면체 근거 쓰기', note:'5단원 직육면체 · 조건에 밑줄, 근거 먼저 쓰기', links:[['screen','math/screen/5-2_5단원_직육면체_근거쓰기.html']] },
+
+  // 수학 · 개념과 문제 PDF
+  { group:'math-problem', grade:'5-1', title:'사각형의 넓이', note:'직사각형 · 평행사변형 개념과 문제', links:[['pdf','math/problems/사각형의넓이_개념과문제.pdf']] },
+  { group:'math-problem', grade:'5-1', title:'삼각형의 밑변과 높이 짝꿍 찾기', links:[['pdf','math/problems/삼각형_밑변과높이_짝꿍찾기.pdf']] },
+  { group:'math-problem', grade:'5-1', title:'밑변이 2배면 넓이도 2배', note:'높이가 같은 짝 찾기', links:[['pdf','math/problems/밑변2배_넓이2배_높이가같은짝찾기.pdf']] },
+
+  // 수학 · Claude에서 관리
+  { group:'math-claude', grade:'기록', title:'오답유형노트', note:'틀린 이유 기록 · 다시 풀기 관리', links:[['claude','https://claude.ai/artifact/AG7tgNWrdCX7FXGfF5U7Xi']] },
+  { group:'math-claude', grade:'관리', title:'수학 학습 관리표', note:'교재 현황 · 주간 점검', links:[['claude','https://claude.ai/artifact/4LwPeUJboBe9nufsWWPYrv']] },
+
+  // 영어
+  { group:'english-screen', grade:'주간', title:'리드온150 연계 주간 학습지 (꿀벌의 춤)', links:[['screen','english/screen/리드온150_주간학습지_꿀벌의춤.html']] },
+  { group:'english-screen', grade:'단어', title:'리드온150 단어 연습 (유닛 1~8)', links:[['screen','english/screen/리드온150_단어연습_유닛1-8.html']] },
+
+  // 역사
+  { group:'history-claude', grade:'대화', title:'역사 인물과 대화하기', links:[['claude','https://claude.ai/artifact/FLfRXxncsAnWCpgb4SupPB']] },
+];
+
+const LABEL = { pdf:'📄 개념노트 PDF', test:'✏️ 백지테스트', screen:'🖐 화면에서 풀기', claude:'Claude에서 열기' };
+const LABEL_PLAIN_PDF = '📄 PDF';
+
+let current = 'all';
+const tabs = document.getElementById('tabs');
+const q = document.getElementById('q');
+SUBJECTS.forEach(s => {
+  const b = document.createElement('button');
+  b.className = 'tab' + (s.id === current ? ' on' : '');
+  b.textContent = s.label;
+  b.onclick = () => { current = s.id; document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t === b)); render(); };
+  tabs.insertBefore(b, q);
+});
+q.addEventListener('input', render);
+
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+function render() {
+  const main = document.getElementById('main');
+  main.innerHTML = '';
+  const word = q.value.trim();
+  let shown = 0;
+  Object.entries(GROUPS).forEach(([gid, g]) => {
+    if (current !== 'all' && g.subject !== current) return;
+    const items = ITEMS.filter(it => it.group === gid &&
+      (!word || (it.grade + ' ' + it.title + ' ' + (it.note || '')).includes(word)));
+    if (!items.length) return;
+    main.appendChild(el('h2', '', g.title));
+    main.appendChild(el('p', 'desc', g.desc));
+    const list = el('div', 'list');
+    items.forEach(it => {
+      const row = el('div', 'item');
+      row.appendChild(el('div', 'grade', it.grade));
+      const name = el('div', 'name');
+      name.appendChild(el('b', '', it.title));
+      if (it.note) name.appendChild(el('small', '', it.note));
+      row.appendChild(name);
+      const btns = el('div', 'btns');
+      const hasTest = it.links.some(l => l[0] === 'test');
+      it.links.forEach(([kind, url]) => {
+        const a = el('a', kind, kind === 'pdf' && !hasTest ? LABEL_PLAIN_PDF : LABEL[kind]);
+        a.href = /^https?:/.test(url) ? url : encodeURI(url);
+        a.target = '_blank'; a.rel = 'noopener';
+        btns.appendChild(a);
+      });
+      row.appendChild(btns);
+      list.appendChild(row);
+      shown++;
+    });
+    main.appendChild(list);
+  });
+  if (!shown) main.appendChild(el('p', 'empty', '찾는 학습지가 없어요. 다른 낱말로 찾아보세요.'));
+}
+render();
+</script>
+</body>
+</html>

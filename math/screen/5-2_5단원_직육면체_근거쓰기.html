@@ -1,0 +1,190 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>직육면체 근거 쓰기 학습지</title>
+<style>
+:root{--b:#1d3a6b;--bl:#2e7dd7;--bg:#f2f7ff}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo",sans-serif;color:#1b2533}
+header{background:linear-gradient(135deg,#1d3a6b,#2e7dd7);color:#fff;padding:22px 18px 18px}
+header h1{margin:0;font-size:24px} header p{margin:6px 0 0;opacity:.9;font-size:14px}
+.rule{max-width:760px;margin:14px auto 0;padding:12px 16px;background:#fff;border-left:5px solid #f9a825;border-radius:10px;font-size:15px;line-height:1.6}
+.score{position:sticky;top:0;z-index:5;max-width:760px;margin:10px auto;padding:10px 16px;background:#fff;border-radius:12px;box-shadow:0 2px 8px #1d3a6b22;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.bar{flex:1;height:10px;background:#e3ecfa;border-radius:6px;margin-left:14px;overflow:hidden} .bar i{display:block;height:100%;width:0;background:var(--bl);transition:.3s}
+main{max-width:760px;margin:0 auto;padding:0 12px 40px}
+.card{background:#fff;border-radius:16px;padding:16px 18px;margin:14px 0;box-shadow:0 2px 10px #1d3a6b14;border:2px solid transparent}
+.card.ok{border-color:#43a047} .card.no{border-color:#ef6c00}
+.top{display:flex;gap:8px;align-items:center} .no{width:32px;height:32px;border-radius:50%;background:var(--b);color:#fff;display:grid;place-items:center;font-weight:800}
+.lv{color:#fff;font-size:12px;padding:3px 9px;border-radius:20px;font-weight:700} .tag{color:#5a6b85;font-size:13px}
+.q{font-size:18px;line-height:1.8;margin:12px 0} .w{cursor:pointer;border-radius:3px} .w.u{text-decoration:underline 3px #e53935;text-underline-offset:5px;background:#fff3c4}
+.fig{text-align:center;margin:6px 0 10px} .fig svg{max-width:100%;height:auto}
+.why{display:block;font-size:14px;font-weight:700;color:var(--b)} .why small{font-weight:400;color:#6b7a90}
+textarea{width:100%;margin-top:6px;font:inherit;font-size:15px;padding:8px;border:1.5px solid #c9d8ef;border-radius:10px}
+.ins,.choices{display:flex;flex-wrap:wrap;gap:10px 18px;margin:12px 0;font-size:16px} .choices{flex-direction:column;gap:8px}
+.ins input{width:84px;font-size:18px;padding:6px 8px;border:2px solid #9fbbe6;border-radius:10px;text-align:center}
+.choices label{padding:8px 10px;border:1.5px solid #d4e1f5;border-radius:10px}
+.btns{display:flex;gap:8px} button{font:inherit;font-weight:700;border:0;background:var(--bl);color:#fff;padding:9px 18px;border-radius:10px;cursor:pointer}
+button.ghost{background:#e3ecfa;color:var(--b)}
+.fb{margin-top:10px;font-weight:700} .hint,.sol{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;font-size:15px;line-height:1.6}
+.hint{background:#fffbe6} .sol{background:#eef6ee} .show{display:block}
+</style></head><body>
+<header><h1>📦 직육면체 근거 쓰기 학습지</h1><p>5-2 · 5단원 직육면체 · 왕수학 실력 진도에 맞춘 연습</p></header>
+<div class="rule"><b>오늘의 약속</b> ① 문제를 읽으며 <b>조건이 되는 낱말을 눌러 밑줄</b>을 그어요. ② 답보다 먼저 <b>근거</b>를 한 줄 써요. ③ 그림이 그렇게 "보여도" 근거가 없으면 다시 생각해요.</div>
+<div class="score"><span id="sc">0 / 10 맞음</span><div class="bar"><i id="bar"></i></div></div>
+<main><section class="card" data-i="1" data-ans='["1", "4"]' data-choice="0">
+<div class="top"><span class="no">1</span><span class="lv" style="background:#2e7dd7">기본</span><span class="tag">면의 관계</span></div>
+<p class="q"><span class="w">직육면체에서</span> <span class="w">한</span> <span class="w">면과</span> <span class="w">평행한</span> <span class="w">면은</span> <span class="w">몇</span> <span class="w">개이고,</span> <span class="w">그</span> <span class="w">면과</span> <span class="w">수직인</span> <span class="w">면은</span> <span class="w">몇</span> <span class="w">개인가요?</span></p>
+<div class="fig"><svg viewBox="0 0 300 190" width="300" height="190" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans CJK KR, sans-serif">
+<g fill="#eaf2ff" stroke="#1d3a6b" stroke-width="2">
+<polygon points="40,60 100,20 260,20 200,60" fill="#d6e6ff"/>
+<polygon points="200,60 260,20 260,120 200,160" fill="#c3d9ff"/>
+<rect x="40" y="60" width="160" height="100"/>
+</g>
+<g stroke="#1d3a6b" stroke-width="1.6" stroke-dasharray="6 5" fill="none">
+<line x1="100" y1="120" x2="40" y2="160"/><line x1="100" y1="120" x2="260" y2="120"/><line x1="100" y1="120" x2="100" y2="20"/>
+</g></svg></div>
+<label class="why">근거 쓰기 <small>(왜 그렇게 생각했나요? 보이는 대로 말고 이유로!)</small><textarea rows="2" placeholder="예: 마주 보는 면끼리 평행하니까…"></textarea></label>
+<div class="ins"><label>평행한 면 <input inputmode="decimal" data-k="0"> 개</label><label>수직인 면 <input inputmode="decimal" data-k="1"> 개</label></div>
+<div class="btns"><button class="chk">채점하기</button><button class="hnt ghost">힌트</button></div>
+<div class="fb"></div>
+<div class="hint">💡 책상 위의 상자를 떠올려 보세요. 바닥과 마주 보는 면은 어디인가요?</div>
+<div class="sol"><b>풀이</b> 직육면체에서 마주 보는 면끼리 평행해요. 한 면과 마주 보는 면은 1개뿐이고, 나머지 4개의 면은 모두 그 면과 수직으로 만나요.</div>
+</section><section class="card" data-i="2" data-ans='["6"]' data-choice="0">
+<div class="top"><span class="no">2</span><span class="lv" style="background:#2e7dd7">기본</span><span class="tag">겨냥도</span></div>
+<p class="q"><span class="w">직육면체의</span> <span class="w">겨냥도에서</span> <span class="w">보이지</span> <span class="w">않는</span> <span class="w">모서리의</span> <span class="w">수와</span> <span class="w">보이지</span> <span class="w">않는</span> <span class="w">면의</span> <span class="w">수를</span> <span class="w">더하면</span> <span class="w">얼마인가요?</span></p>
+<div class="fig"><svg viewBox="0 0 300 190" width="300" height="190" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans CJK KR, sans-serif">
+<g fill="#eaf2ff" stroke="#1d3a6b" stroke-width="2">
+<polygon points="40,60 100,20 260,20 200,60" fill="#d6e6ff"/>
+<polygon points="200,60 260,20 260,120 200,160" fill="#c3d9ff"/>
+<rect x="40" y="60" width="160" height="100"/>
+</g>
+<g stroke="#1d3a6b" stroke-width="1.6" stroke-dasharray="6 5" fill="none">
+<line x1="100" y1="120" x2="40" y2="160"/><line x1="100" y1="120" x2="260" y2="120"/><line x1="100" y1="120" x2="100" y2="20"/>
+</g></svg></div>
+<label class="why">근거 쓰기 <small>(왜 그렇게 생각했나요? 보이는 대로 말고 이유로!)</small><textarea rows="2" placeholder="예: 마주 보는 면끼리 평행하니까…"></textarea></label>
+<div class="ins"><label>답 <input inputmode="decimal" data-k="0"> </label></div>
+<div class="btns"><button class="chk">채점하기</button><button class="hnt ghost">힌트</button></div>
+<div class="fb"></div>
+<div class="hint">💡 점선이 몇 개인지 하나씩 손가락으로 짚으며 세어 보세요.</div>
+<div class="sol"><b>풀이</b> 점선으로 그린 모서리가 보이지 않는 모서리로 3개예요. 보이지 않는 면은 뒷면, 왼쪽 옆면, 아랫면의 3개예요. 3+3=6이에요.</div>
+</section><section class="card" data-i="3" data-ans='["2"]' data-choice="1">
+<div class="top"><span class="no">3</span><span class="lv" style="background:#2e7dd7">기본</span><span class="tag">정육면체</span></div>
+<p class="q"><span class="w">다음</span> <span class="w">중</span> <span class="w">옳은</span> <span class="w">것은</span> <span class="w">어느</span> <span class="w">것인가요?</span></p>
+
+<label class="why">근거 쓰기 <small>(왜 그렇게 생각했나요? 보이는 대로 말고 이유로!)</small><textarea rows="2" placeholder="예: 마주 보는 면끼리 평행하니까…"></textarea></label>
+<div class="choices"><label><input type="radio" name="q3" value="1"> ① 직육면체는 모두 정육면체예요.</label><label><input type="radio" name="q3" value="2"> ② 정육면체는 직육면체라고 할 수 있어요.</label><label><input type="radio" name="q3" value="3"> ③ 직육면체의 면은 모두 정사각형이에요.</label><label><input type="radio" name="q3" value="4"> ④ 직육면체에서 서로 평행한 면은 2쌍이에요.</label></div>
+<div class="btns"><button class="chk">채점하기</button><button class="hnt ghost">힌트</button></div>
+<div class="fb"></div>
+<div class="hint">💡 정사각형은 직사각형일까요? 네 각과 변의 길이를 생각해 보세요.</div>
+<div class="sol"><b>풀이</b> 정사각형은 직사각형이므로, 정사각형 6개로 둘러싸인 정육면체는 직육면체예요. 평행한 면은 3쌍이에요.</div>
+</section><section class="card" data-i="4" data-ans='["64"]' data-choice="0">
+<div class="top"><span class="no">4</span><span class="lv" style="background:#2e7dd7">기본</span><span class="tag">모서리 길이</span></div>
+<p class="q"><span class="w">가로</span> <span class="w">7</span> <span class="w">cm,</span> <span class="w">세로</span> <span class="w">5</span> <span class="w">cm,</span> <span class="w">높이</span> <span class="w">4</span> <span class="w">cm인</span> <span class="w">직육면체의</span> <span class="w">모든</span> <span class="w">모서리의</span> <span class="w">길이의</span> <span class="w">합은</span> <span class="w">몇</span> <span class="w">cm인가요?</span></p>
+<div class="fig"><svg viewBox="0 0 300 190" width="300" height="190" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans CJK KR, sans-serif">
+<g fill="#eaf2ff" stroke="#1d3a6b" stroke-width="2">
+<polygon points="40,60 100,20 260,20 200,60" fill="#d6e6ff"/>
+<polygon points="200,60 260,20 260,120 200,160" fill="#c3d9ff"/>
+<rect x="40" y="60" width="160" height="100"/>
+</g>
+<g stroke="#1d3a6b" stroke-width="1.6" stroke-dasharray="6 5" fill="none">
+<line x1="100" y1="120" x2="40" y2="160"/><line x1="100" y1="120" x2="260" y2="120"/><line x1="100" y1="120" x2="100" y2="20"/>
+</g><g font-size="15" fill="#c2185b" font-weight="700">
+<text x="120" y="182" text-anchor="middle">7 cm</text>
+<text x="246" y="158">5 cm</text>
+<text x="12" y="115">4 cm</text></g></svg></div>
+<label class="why">근거 쓰기 <small>(왜 그렇게 생각했나요? 보이는 대로 말고 이유로!)</small><textarea rows="2" placeholder="예: 마주 보는 면끼리 평행하니까…"></textarea></label>
+<div class="ins"><label>답 <input inputmode="decimal" data-k="0"> cm</label></div>
+<div class="btns"><button class="chk">채점하기</button><button class="hnt ghost">힌트</button></div>
+<div class="fb"></div>
+<div class="hint">💡 모서리는 모두 12개예요. 7 cm인 모서리는 몇 개인가요?</div>
+<div class="sol"><b>풀이</b> 길이가 같은 모서리가 4개씩 3묶음 있어요. (7+5+4)×4=16×4=64 (cm)예요.</div>
+</section><section class="card" data-i="5" data-ans='["8"]' data-choice="0">
+<div class="top"><span class="no">5</span><span class="lv" style="background:#00897b">응용</span><span class="tag">모서리 길이</span></div>
+<p class="q"><span class="w">모든</span> <span class="w">모서리의</span> <span class="w">길이의</span> <span class="w">합이</span> <span class="w">96</span> <span class="w">cm인</span> <span class="w">정육면체가</span> <span class="w">있어요.</span> <span class="w">이</span> <span class="w">정육면체의</span> <span class="w">한</span> <span class="w">모서리의</span> <span class="w">길이는</span> <span class="w">몇</span> <span class="w">cm인가요?</span></p>
+
+<label class="why">근거 쓰기 <small>(왜 그렇게 생각했나요? 보이는 대로 말고 이유로!)</small><textarea rows="2" placeholder="예: 마주 보는 면끼리 평행하니까…"></textarea></label>
+<div class="ins"><label>답 <input inputmode="decimal" data-k="0"> cm</label></div>
+<div class="btns"><button class="chk">채점하기</button><button class="hnt ghost">힌트</button></div>
+<div class="fb"></div>
+<div class="hint">💡 정육면체에는 길이가 같은 모서리가 몇 개 있나요?</div>
+<div class="sol"><b>풀이</b> 정육면체는 모서리 12개의 길이가 모두 같아요. 96÷12=8 (cm)예요.</div>
+</section><section class="card" data-i="6" data-ans='["5"]' data-choice="0">
+<div class="top"><span class="no">6</span><span class="lv" style="background:#00897b">응용</span><span class="tag">모서리 길이</span></div>
+<p class="q"><span class="w">모든</span> <span class="w">모서리의</span> <span class="w">길이의</span> <span class="w">합이</span> <span class="w">76</span> <span class="w">cm인</span> <span class="w">직육면체의</span> <span class="w">가로가</span> <span class="w">8</span> <span class="w">cm,</span> <span class="w">세로가</span> <span class="w">6</span> <span class="w">cm예요.</span> <span class="w">이</span> <span class="w">직육면체의</span> <span class="w">높이는</span> <span class="w">몇</span> <span class="w">cm인가요?</span></p>
+
+<label class="why">근거 쓰기 <small>(왜 그렇게 생각했나요? 보이는 대로 말고 이유로!)</small><textarea rows="2" placeholder="예: 마주 보는 면끼리 평행하니까…"></textarea></label>
+<div class="ins"><label>답 <input inputmode="decimal" data-k="0"> cm</label></div>
+<div class="btns"><button class="chk">채점하기</button><button class="hnt ghost">힌트</button></div>
+<div class="fb"></div>
+<div class="hint">💡 76을 먼저 4로 나누면 무엇을 알 수 있나요?</div>
+<div class="sol"><b>풀이</b> (가로+세로+높이)×4=76이므로 가로+세로+높이=76÷4=19 (cm)예요. 높이는 19-8-6=5 (cm)예요.</div>
+</section><section class="card" data-i="7" data-ans='["135"]' data-choice="0">
+<div class="top"><span class="no">7</span><span class="lv" style="background:#c2185b">준심화</span><span class="tag">끈의 길이</span></div>
+<p class="q"><span class="w">가로</span> <span class="w">20</span> <span class="w">cm,</span> <span class="w">세로</span> <span class="w">15</span> <span class="w">cm,</span> <span class="w">높이</span> <span class="w">10</span> <span class="w">cm인</span> <span class="w">상자를</span> <span class="w">그림처럼</span> <span class="w">리본으로</span> <span class="w">십자</span> <span class="w">모양으로</span> <span class="w">둘러</span> <span class="w">묶었어요.</span> <span class="w">매듭을</span> <span class="w">묶는</span> <span class="w">데</span> <span class="w">25</span> <span class="w">cm를</span> <span class="w">썼다면,</span> <span class="w">사용한</span> <span class="w">리본은</span> <span class="w">모두</span> <span class="w">몇</span> <span class="w">cm인가요?</span></p>
+<div class="fig"><svg viewBox="0 0 320 200" width="320" height="200" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans CJK KR, sans-serif">
+<g fill="#eaf2ff" stroke="#1d3a6b" stroke-width="2">
+<polygon points="40,70 100,30 260,30 200,70" fill="#d6e6ff"/>
+<polygon points="200,70 260,30 260,130 200,170" fill="#c3d9ff"/>
+<rect x="40" y="70" width="160" height="100"/></g>
+<g stroke="#e53935" stroke-width="6" stroke-linecap="round" fill="none">
+<line x1="120" y1="70" x2="180" y2="30"/><line x1="70" y1="50" x2="230" y2="50"/>
+<line x1="120" y1="70" x2="120" y2="170"/><line x1="230" y1="50" x2="230" y2="150"/></g>
+<g fill="#e53935"><ellipse cx="138" cy="42" rx="14" ry="8"/><ellipse cx="162" cy="42" rx="14" ry="8"/><circle cx="150" cy="44" r="6"/></g>
+<g font-size="14" fill="#c2185b" font-weight="700">
+<text x="120" y="192" text-anchor="middle">20 cm</text><text x="246" y="168">15 cm</text><text x="6" y="125">10 cm</text></g>
+</svg></div>
+<label class="why">근거 쓰기 <small>(왜 그렇게 생각했나요? 보이는 대로 말고 이유로!)</small><textarea rows="2" placeholder="예: 마주 보는 면끼리 평행하니까…"></textarea></label>
+<div class="ins"><label>답 <input inputmode="decimal" data-k="0"> cm</label></div>
+<div class="btns"><button class="chk">채점하기</button><button class="hnt ghost">힌트</button></div>
+<div class="fb"></div>
+<div class="hint">💡 리본이 높이(10 cm) 부분을 몇 번 지나가는지 그림에서 세어 보세요. 아랫면도 지나가요!</div>
+<div class="sol"><b>풀이</b> 리본이 지나간 길이는 가로 2번, 세로 2번, 높이 4번이에요. 20×2+15×2+10×4=40+30+40=110 (cm)이고, 매듭 25 cm를 더하면 135 cm예요.</div>
+</section><section class="card" data-i="8" data-ans='["6", "4"]' data-choice="0">
+<div class="top"><span class="no">8</span><span class="lv" style="background:#c2185b">준심화</span><span class="tag">주사위 전개도</span></div>
+<p class="q"><span class="w">주사위의</span> <span class="w">서로</span> <span class="w">마주</span> <span class="w">보는</span> <span class="w">면의</span> <span class="w">눈의</span> <span class="w">수의</span> <span class="w">합은</span> <span class="w">7이에요.</span> <span class="w">주사위의</span> <span class="w">전개도에서</span> <span class="w">㉠과</span> <span class="w">㉡에</span> <span class="w">알맞은</span> <span class="w">눈의</span> <span class="w">수를</span> <span class="w">구하세요.</span></p>
+<div class="fig"><svg viewBox="0 0 180 200" width="180" height="200" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans CJK KR, sans-serif"><rect x="66" y="6" width="46" height="46" fill="#eaf2ff" stroke="#1d3a6b" stroke-width="2"/><text x="89.0" y="37.0" text-anchor="middle" font-size="22" font-weight="700" fill="#1d3a6b">1</text><rect x="20" y="52" width="46" height="46" fill="#eaf2ff" stroke="#1d3a6b" stroke-width="2"/><text x="43.0" y="83.0" text-anchor="middle" font-size="22" font-weight="700" fill="#1d3a6b">2</text><rect x="66" y="52" width="46" height="46" fill="#eaf2ff" stroke="#1d3a6b" stroke-width="2"/><text x="89.0" y="83.0" text-anchor="middle" font-size="22" font-weight="700" fill="#1d3a6b">3</text><rect x="112" y="52" width="46" height="46" fill="#eaf2ff" stroke="#1d3a6b" stroke-width="2"/><rect x="66" y="98" width="46" height="46" fill="#fff3c4" stroke="#1d3a6b" stroke-width="2"/><text x="89.0" y="129.0" text-anchor="middle" font-size="22" font-weight="700" fill="#c2185b">㉠</text><rect x="66" y="144" width="46" height="46" fill="#fff3c4" stroke="#1d3a6b" stroke-width="2"/><text x="89.0" y="175.0" text-anchor="middle" font-size="22" font-weight="700" fill="#c2185b">㉡</text></svg></div>
+<label class="why">근거 쓰기 <small>(왜 그렇게 생각했나요? 보이는 대로 말고 이유로!)</small><textarea rows="2" placeholder="예: 마주 보는 면끼리 평행하니까…"></textarea></label>
+<div class="ins"><label>㉠ <input inputmode="decimal" data-k="0"> </label><label>㉡ <input inputmode="decimal" data-k="1"> </label></div>
+<div class="btns"><button class="chk">채점하기</button><button class="hnt ghost">힌트</button></div>
+<div class="fb"></div>
+<div class="hint">💡 세로로 이어진 4칸을 둥글게 말아 접는다고 생각해 보세요. 한 칸 건너뛴 면끼리 마주 봐요.</div>
+<div class="sol"><b>풀이</b> 전개도를 접으면 한 칸 건너 있는 면끼리 마주 봐요. ㉠은 1과 마주 보므로 7-1=6이에요. ㉡은 3과 마주 보므로 7-3=4예요.</div>
+</section><section class="card" data-i="9" data-ans='["3"]' data-choice="1">
+<div class="top"><span class="no">9</span><span class="lv" style="background:#c2185b">준심화</span><span class="tag">전개도 판별</span></div>
+<p class="q"><span class="w">정육면체의</span> <span class="w">전개도가</span> <span class="w">될</span> <span class="w">수</span> <span class="w">없는</span> <span class="w">것을</span> <span class="w">고르세요.</span></p>
+<div class="fig"><svg viewBox="0 0 380 150" width="380" height="150" xmlns="http://www.w3.org/2000/svg" font-family="Noto Sans CJK KR, sans-serif"><rect x="46" y="6" width="26" height="26" fill="#eaf2ff" stroke="#1d3a6b" stroke-width="2"/><rect x="20" y="32" width="26" height="26" fill="#eaf2ff" stroke="#1d3a6b" stroke-width="2"/><rect x="46" y="32" width="26" height="26" fill="#eaf2ff" stroke="#1d3a6b" stroke-width="2"/><rect x="72" y="32" width="26" height="26" fill="#eaf2ff" stroke="#1d3a6b" stroke-width="2"/><rect x="46" y="58" width="26" height="26" fill="#eaf2ff" stroke="#1d3a6b" stroke-width="2"/><rect x="46" y="84" width="26" height="26" fill="#eaf2ff" stroke="#1d3a6b" stroke-width="2"/><text x="70" y="136" text-anchor="middle" font-size="18" font-weight="700" fill="#1d3a6b">(가)</text><rect x="135" y="6" width="26" height="26" fill="#eaf2ff" stroke="#1d3a6b" stroke-width="2"/><rect x="135" y="32" width="26" height="26" fill="#eaf2ff" stroke="#1d3a6b" stroke-width="2"/><rect x="161" y="32" width="26" height="26" fill="#eaf2ff" stroke="#1d3a6b" stroke-width="2"/><rect x="187" y="32" width="26" height="26" fill="#eaf2ff" stroke="#1d3a6b" stroke-width="2"/><rect x="213" y="32" width="26" height="26" fill="#eaf2ff" stroke="#1d3a6b" stroke-width="2"/><rect x="213" y="58" width="26" height="26" fill="#eaf2ff" stroke="#1d3a6b" stroke-width="2"/><text x="185" y="136" text-anchor="middle" font-size="18" font-weight="700" fill="#1d3a6b">(나)</text><rect x="275" y="20" width="26" height="26" fill="#eaf2ff" stroke="#1d3a6b" stroke-width="2"/><rect x="301" y="20" width="26" height="26" fill="#eaf2ff" stroke="#1d3a6b" stroke-width="2"/><rect x="327" y="20" width="26" height="26" fill="#eaf2ff" stroke="#1d3a6b" stroke-width="2"/><rect x="275" y="46" width="26" height="26" fill="#eaf2ff" stroke="#1d3a6b" stroke-width="2"/><rect x="301" y="46" width="26" height="26" fill="#eaf2ff" stroke="#1d3a6b" stroke-width="2"/><rect x="327" y="46" width="26" height="26" fill="#eaf2ff" stroke="#1d3a6b" stroke-width="2"/><text x="325" y="150" text-anchor="middle" font-size="18" font-weight="700" fill="#1d3a6b">(다)</text></svg></div>
+<label class="why">근거 쓰기 <small>(왜 그렇게 생각했나요? 보이는 대로 말고 이유로!)</small><textarea rows="2" placeholder="예: 마주 보는 면끼리 평행하니까…"></textarea></label>
+<div class="choices"><label><input type="radio" name="q9" value="1"> (가)</label><label><input type="radio" name="q9" value="2"> (나)</label><label><input type="radio" name="q9" value="3"> (다)</label></div>
+<div class="btns"><button class="chk">채점하기</button><button class="hnt ghost">힌트</button></div>
+<div class="fb"></div>
+<div class="hint">💡 종이에 그려 오려서 직접 접어 봐도 좋아요. 접었을 때 겹치는 면이 있나요?</div>
+<div class="sol"><b>풀이</b> (다)를 접으면 위의 세 면과 아래의 세 면이 겹치고, 비어 있는 면이 생겨요. 전개도에서 한 줄에 정사각형이 4개 넘게 있거나, 2×3처럼 뭉쳐 있으면 정육면체를 만들 수 없어요.</div>
+</section><section class="card" data-i="10" data-ans='["5"]' data-choice="0">
+<div class="top"><span class="no">10</span><span class="lv" style="background:#c2185b">준심화</span><span class="tag">전개도 둘레</span></div>
+<p class="q"><span class="w">정육면체의</span> <span class="w">전개도를</span> <span class="w">그렸더니</span> <span class="w">전개도의</span> <span class="w">둘레가</span> <span class="w">70</span> <span class="w">cm였어요.</span> <span class="w">이</span> <span class="w">정육면체의</span> <span class="w">한</span> <span class="w">모서리의</span> <span class="w">길이는</span> <span class="w">몇</span> <span class="w">cm인가요?</span></p>
+<div class="fig"><svg viewBox="0 0 150 150" width="150" height="150" xmlns="http://www.w3.org/2000/svg"><rect x="54" y="6" width="34" height="34" fill="#eaf2ff" stroke="#1d3a6b" stroke-width="2"/><rect x="20" y="40" width="34" height="34" fill="#eaf2ff" stroke="#1d3a6b" stroke-width="2"/><rect x="54" y="40" width="34" height="34" fill="#eaf2ff" stroke="#1d3a6b" stroke-width="2"/><rect x="88" y="40" width="34" height="34" fill="#eaf2ff" stroke="#1d3a6b" stroke-width="2"/><rect x="54" y="74" width="34" height="34" fill="#eaf2ff" stroke="#1d3a6b" stroke-width="2"/><rect x="54" y="108" width="34" height="34" fill="#eaf2ff" stroke="#1d3a6b" stroke-width="2"/></svg></div>
+<label class="why">근거 쓰기 <small>(왜 그렇게 생각했나요? 보이는 대로 말고 이유로!)</small><textarea rows="2" placeholder="예: 마주 보는 면끼리 평행하니까…"></textarea></label>
+<div class="ins"><label>답 <input inputmode="decimal" data-k="0"> cm</label></div>
+<div class="btns"><button class="chk">채점하기</button><button class="hnt ghost">힌트</button></div>
+<div class="fb"></div>
+<div class="hint">💡 그림의 전개도 바깥 테두리를 따라가며 짧은 선분이 몇 개인지 세어 보세요.</div>
+<div class="sol"><b>풀이</b> 정육면체 전개도의 둘레에는 한 모서리 길이의 선분이 14개 있어요(그림에서 세어 보세요). 70÷14=5 (cm)예요.</div>
+</section></main>
+<script>
+document.querySelectorAll('.w').forEach(w=>w.onclick=()=>w.classList.toggle('u'));
+const solved=new Set();
+function upd(){document.getElementById('sc').textContent=solved.size+' / 10 맞음';document.getElementById('bar').style.width=(solved.size/10*100)+'%';}
+document.querySelectorAll('.card').forEach(c=>{
+  const ans=JSON.parse(c.dataset.ans), fb=c.querySelector('.fb');
+  let tries=0;
+  c.querySelector('.hnt').onclick=()=>c.querySelector('.hint').classList.toggle('show');
+  c.querySelector('.chk').onclick=()=>{
+    const why=c.querySelector('textarea').value.trim();
+    let ok;
+    if(c.dataset.choice==='1'){const r=c.querySelector('input[type=radio]:checked'); if(!r){fb.textContent='답을 골라 주세요.';return;} ok=r.value===ans[0];}
+    else{const v=[...c.querySelectorAll('.ins input')].map(x=>x.value.trim().replace(/\s|cm|개/g,'')); if(v.some(x=>!x)){fb.textContent='빈칸을 모두 채워 주세요.';return;} ok=v.every((x,k)=>Number(x)===Number(ans[k]));}
+    tries++;
+    const u=c.querySelectorAll('.w.u').length;
+    if(ok){c.className='card ok';fb.textContent='정답! '+(why?'근거까지 쓴 멋진 풀이예요 👏':'정답이에요. 근거도 한 줄 써 볼까요?')+(u?'':' (조건에 밑줄도 그어 봐요)');solved.add(c.dataset.i);c.querySelector('.sol').classList.add('show');}
+    else{c.className='card no';fb.textContent=tries===1?'다시 생각해 봐요. 밑줄 친 조건을 다시 읽어 볼까요?':'아직 아니에요. 힌트와 풀이를 보고 다시 풀어 봐요.';if(tries>=2){c.querySelector('.hint').classList.add('show');c.querySelector('.sol').classList.add('show');}}
+    upd();
+  };
+});
+</script></body></html>

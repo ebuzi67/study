@@ -1,0 +1,127 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[영어팀] 2026.12.01 · 리드온150 단어 연습 툴 (유닛 1~8)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 차분한 학습 플래너, 초등 고학년
+   IDEA: 단어 카드 상자 — 긴 단어를 덩어리로 쪼개 외우기
+   PICTURE: 맨 위 지금 풀고 있는 카드가 곧 화면의 중심
+   COLOUR/TYPE: 아이보리 바탕, 블루 주색, 허니 옐로 보조, Nunito + Noto Sans KR
+   LAYOUT: 유닛 칩 → 모드 탭 → 카드 하나, 600px 이하 세로 쌓기 */
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f1,#16181d);--card:light-dark(#fff,#1f232b);--ink:light-dark(#23262d,#eceef2);--mute:light-dark(#6a6f7a,#a7adb8);
+--blue:light-dark(#3b6fd8,#86a8f0);--blue2:light-dark(#e6eefc,#24324d);--honey:light-dark(#f2c14e,#e0b44a);--honey2:light-dark(#fdf3d6,#3a3320);--line:light-dark(#e7e2d6,#323844);
+--ok:light-dark(#2f8f5b,#6fd19b);--no:light-dark(#d0533f,#f08b7a);--c1:light-dark(#3b6fd8,#86a8f0);--c2:light-dark(#c98a12,#e8bd5a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:860px;margin:0 auto;padding:clamp(18px,4vw,44px) max(4vw,14px) 60px}
+h1{font:800 clamp(24px,4vw,32px)/1.2 Nunito,"Noto Sans KR",sans-serif;margin:0 0 4px}
+.lead{margin:0 0 16px;color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{min-height:44px;min-width:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 15px Nunito,"Noto Sans KR";cursor:pointer}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.tabs{margin:12px 0 0}.tab{border-radius:12px}
+.opt{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mute);margin-left:auto}
+.opt input{width:20px;height:20px;accent-color:var(--blue)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,4vw,32px);margin-top:16px}
+.unitname{font:700 14px Nunito,"Noto Sans KR";color:var(--mute);margin:0 0 10px}
+.big{font:800 clamp(34px,8vw,56px)/1.1 Nunito,sans-serif;letter-spacing:.5px;margin:6px 0;word-break:break-word}
+.p0{color:var(--c1)}.p1{color:var(--c2)}.dot{color:var(--mute);opacity:.5;margin:0 2px;font-weight:600}
+.ko{font-size:19px;font-weight:700;color:var(--blue);margin:4px 0}
+.sent{font:600 18px/1.5 Nunito,sans-serif;color:var(--mute);margin:8px 0 0}
+.say{width:48px;height:48px;border-radius:50%;border:0;background:var(--blue);color:#fff;font-size:16px;cursor:pointer;flex:none}
+.btn{min-height:46px;padding:0 18px;border-radius:12px;border:0;background:var(--blue);color:#fff;font:700 15px "Noto Sans KR";cursor:pointer}
+.btn.g{background:var(--blue2);color:var(--blue)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--honey);outline-offset:2px}
+.ans{font:800 26px Nunito,sans-serif;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:min(100%,420px)}
+.ans.ch{width:140px}
+.fb{min-height:30px;font-weight:700;margin:10px 0 0}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.hint{font:700 22px Nunito,monospace;letter-spacing:4px;color:var(--mute)}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.choices button{min-height:56px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 17px "Noto Sans KR";cursor:pointer;padding:8px}
+.choices button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,transparent)}.choices button.no{border-color:var(--no)}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:4px 0 14px}.bar i{display:block;height:100%;background:var(--honey);transition:width .3s}
+.meta{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:6px}
+.li{display:flex;gap:12px;align-items:center;padding:12px;border-radius:14px;background:var(--bg)}
+.li .w{font:800 21px Nunito,sans-serif}.li .k{font-size:14px;color:var(--blue);font-weight:500}
+.long{font-size:11px;font-weight:700;background:var(--honey2);color:var(--c2);padding:1px 8px;border-radius:99px;margin-left:6px;vertical-align:3px}
+.done{text-align:center}.done .score{font:800 52px Nunito;color:var(--blue);margin:4px 0}
+.env{margin-top:16px;padding:16px;border-radius:16px;border:1.5px dashed var(--honey);background:var(--honey2)}
+.env h2{font-size:17px;margin:0 0 6px}.env p{margin:0 0 8px;font-size:14px;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.tags span{background:var(--card);padding:3px 10px;border-radius:99px;font:700 15px Nunito}
+.tip{font-size:14px;color:var(--mute);margin-top:18px;line-height:1.7}
+@media(max-width:600px){.list,.choices{grid-template-columns:minmax(0,1fr)}.opt{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+.ttsmsg{position:fixed;left:12px;right:12px;bottom:12px;z-index:10;max-width:640px;margin:0 auto;box-shadow:0 6px 24px rgba(0,0,0,.15);cursor:pointer;padding:12px 14px;border-radius:14px;background:light-dark(#fff4e5,#3a2d1a);border:1.5px solid light-dark(#f2c14e,#e0b44a);font-size:14px;line-height:1.7}.ttsmsg a{color:light-dark(#3b6fd8,#86a8f0);font-weight:700}</style></head><body><div class="wrap"><div id="ttsMsg" class="ttsmsg" role="status" hidden></div>
+<h1>리드온 150 단어 상자</h1>
+<p class="lead">긴 단어는 <b style="color:var(--c1)">덩어리</b><b style="color:var(--c2)">로</b> 쪼개서 외워요. 유닛을 고르고 ① → ⑤ 순서로 해 보세요.</p>
+<div class="row" id="units" role="group" aria-label="유닛 고르기"></div>
+<div class="row tabs" id="modes" role="group" aria-label="연습 방법"></div>
+<div class="row" style="margin-top:10px"><label class="opt"><input type="checkbox" id="longOnly"> 긴 단어(7글자 이상)만</label></div>
+<div class="card" id="stage" aria-live="polite"></div>
+<div class="env" id="env"></div>
+<p class="tip">덩어리 외우기 요령: ① 덩어리마다 소리 내어 끊어 읽기(par · tic · i · pate) ② 덩어리 하나씩 쓰기 ③ 한 번에 이어 쓰기. 하루에 몰아서 하지 말고 3일에 나눠서 해요. 틀린 단어는 '틀린 단어 봉투'에 저장돼요(이 기기에서만).</p>
+</div>
+<script>{
+const D={"1": {"title": "Lessons from Mrs. Harris", "words": [{"w": "consider", "k": "고려하다, 곰곰이 생각하다", "c": ["con", "sid", "er"], "s": "Please consider my idea."}, {"w": "strict", "k": "엄격한", "c": ["strict"], "s": "My teacher is strict about homework."}, {"w": "math", "k": "수학", "c": ["math"], "s": "I like math class."}, {"w": "late", "k": "늦은", "c": ["late"], "s": "Don't be late for school."}, {"w": "solve", "k": "풀다, 해결하다", "c": ["solve"], "s": "Can you solve this problem?"}, {"w": "commitment", "k": "약속, 헌신", "c": ["com", "mit", "ment"], "s": "She made a commitment to practice every day."}, {"w": "effect", "k": "효과, 영향", "c": ["ef", "fect"], "s": "Exercise has a good effect on your body."}, {"w": "education", "k": "교육", "c": ["ed", "u", "ca", "tion"], "s": "A good education helps people learn and grow."}]}, "2": {"title": "Water Expiration Dates", "words": [{"w": "date", "k": "날짜", "c": ["date"], "s": "Write the date at the top of the page."}, {"w": "label", "k": "상표, 라벨", "c": ["la", "bel"], "s": "Read the label on the bottle."}, {"w": "expire", "k": "(기한이) 끝나다, 만료되다", "c": ["ex", "pire"], "s": "This milk will expire tomorrow."}, {"w": "bottled", "k": "병에 든", "c": ["bot", "tled"], "s": "We bought bottled water for the trip."}, {"w": "spoil", "k": "(음식이) 상하다", "c": ["spoil"], "s": "Food can spoil in hot weather."}, {"w": "taste", "k": "맛", "c": ["taste"], "s": "This soup has a sweet taste."}, {"w": "rotten", "k": "썩은", "c": ["rot", "ten"], "s": "Throw away the rotten apple."}, {"w": "print", "k": "인쇄하다", "c": ["print"], "s": "Please print the date on the box."}]}, "3": {"title": "Hugh Herr's Legs", "words": [{"w": "limit", "k": "한계, 제한", "c": ["lim", "it"], "s": "There is no limit to what you can learn."}, {"w": "challenge", "k": "도전, 어려운 일", "c": ["chal", "lenge"], "s": "Climbing the mountain was a big challenge."}, {"w": "damage", "k": "손상, 피해", "c": ["dam", "age"], "s": "The storm caused damage to the house."}, {"w": "determined", "k": "굳게 결심한", "c": ["de", "ter", "mined"], "s": "He was determined to win the race."}, {"w": "overcome", "k": "극복하다", "c": ["o", "ver", "come"], "s": "She worked hard to overcome her fear."}, {"w": "disability", "k": "장애", "c": ["dis", "a", "bil", "i", "ty"], "s": "People with a disability can do amazing things."}, {"w": "artificial", "k": "인공의, 인조의", "c": ["ar", "ti", "fi", "cial"], "s": "He walks with artificial legs."}, {"w": "hook", "k": "갈고리, 고리", "c": ["hook"], "s": "Hang your bag on the hook."}]}, "4": {"title": "The Power of Forgiveness", "words": [{"w": "anger", "k": "화, 분노", "c": ["an", "ger"], "s": "He could not hide his anger."}, {"w": "powerful", "k": "강력한, 힘 있는", "c": ["pow", "er", "ful"], "s": "Kind words are powerful."}, {"w": "tool", "k": "도구", "c": ["tool"], "s": "A hammer is a useful tool."}, {"w": "forgiveness", "k": "용서", "c": ["for", "give", "ness"], "s": "She asked for forgiveness."}, {"w": "point of view", "k": "관점, 입장", "c": ["point of view"], "s": "Try to see it from my point of view."}, {"w": "blame", "k": "탓하다", "c": ["blame"], "s": "Don't blame your brother."}, {"w": "apologize", "k": "사과하다", "c": ["a", "pol", "o", "gize"], "s": "I want to apologize for being late."}, {"w": "selfish", "k": "이기적인", "c": ["sel", "fish"], "s": "It is selfish to eat all the cookies."}]}, "5": {"title": "Money and Happiness", "words": [{"w": "happiness", "k": "행복", "c": ["hap", "pi", "ness"], "s": "Money cannot buy happiness."}, {"w": "amount", "k": "양, 액수", "c": ["a", "mount"], "s": "Drink a large amount of water."}, {"w": "researcher", "k": "연구원", "c": ["re", "search", "er"], "s": "The researcher studied happy people."}, {"w": "rate", "k": "비율, 속도", "c": ["rate"], "s": "The rate of sick people went down."}, {"w": "company", "k": "회사", "c": ["com", "pa", "ny"], "s": "My dad works for a big company."}, {"w": "bonus", "k": "보너스, 상여금", "c": ["bo", "nus"], "s": "Workers got a bonus at the end of the year."}, {"w": "donate", "k": "기부하다", "c": ["do", "nate"], "s": "We donate old clothes every winter."}, {"w": "charity", "k": "자선 단체", "c": ["char", "i", "ty"], "s": "She gave money to a charity."}]}, "6": {"title": "Rick and His Dad", "words": [{"w": "type", "k": "종류, 유형", "c": ["type"], "s": "What type of music do you like?"}, {"w": "teenager", "k": "십대 (13~19살)", "c": ["teen", "ag", "er"], "s": "My cousin is a teenager."}, {"w": "participate", "k": "참가하다", "c": ["par", "tic", "i", "pate"], "s": "Many runners participate in the race."}, {"w": "wheelchair", "k": "휠체어", "c": ["wheel", "chair"], "s": "He moves around in a wheelchair."}, {"w": "exercise", "k": "운동; 운동하다", "c": ["ex", "er", "cise"], "s": "I exercise for 30 minutes every day."}, {"w": "athlete", "k": "운동선수", "c": ["ath", "lete"], "s": "An athlete trains very hard."}, {"w": "compete", "k": "(시합에서) 겨루다, 경쟁하다", "c": ["com", "pete"], "s": "They compete in races together."}, {"w": "inspire", "k": "영감을 주다, 용기를 북돋우다", "c": ["in", "spire"], "s": "Their story can inspire many people."}]}, "7": {"title": "Left-Handed Advantages", "words": [{"w": "lefty", "k": "왼손잡이", "c": ["left", "y"], "s": "My sister is a lefty."}, {"w": "equipment", "k": "장비", "c": ["e", "quip", "ment"], "s": "We need sports equipment for the game."}, {"w": "accident", "k": "사고", "c": ["ac", "ci", "dent"], "s": "He broke his arm in an accident."}, {"w": "advantage", "k": "유리한 점, 장점", "c": ["ad", "van", "tage"], "s": "Being tall is an advantage in basketball."}, {"w": "pitcher", "k": "(야구) 투수", "c": ["pitch", "er"], "s": "The pitcher threw the ball fast."}, {"w": "creative", "k": "창의적인", "c": ["cre", "a", "tive"], "s": "She is creative and draws well."}, {"w": "above", "k": "~보다 위에", "c": ["a", "bove"], "s": "The bird flew above the trees."}, {"w": "average", "k": "평균; 평균의", "c": ["av", "er", "age"], "s": "His score is above average."}]}, "8": {"title": "Atlantis", "words": [{"w": "philosopher", "k": "철학자", "c": ["phi", "los", "o", "pher"], "s": "Plato was a famous philosopher."}, {"w": "statue", "k": "조각상", "c": ["stat", "ue"], "s": "There is a statue in the park."}, {"w": "palace", "k": "궁전", "c": ["pal", "ace"], "s": "The king lived in a palace."}, {"w": "evil", "k": "사악한, 나쁜", "c": ["e", "vil"], "s": "The evil king hurt his people."}, {"w": "punish", "k": "벌주다", "c": ["pun", "ish"], "s": "The gods decided to punish the people."}, {"w": "agree", "k": "동의하다", "c": ["a", "gree"], "s": "I agree with you."}, {"w": "disaster", "k": "재난, 큰 피해", "c": ["dis", "as", "ter"], "s": "The flood was a terrible disaster."}, {"w": "strike", "k": "(재난 등이) 덮치다, 치다", "c": ["strike"], "s": "Lightning can strike tall trees."}]}};
+const MODES=[["learn","① 덩어리 익히기"],["chunk","② 덩어리 채우기"],["spell","③ 철자 쓰기"],["mean","④ 뜻 고르기"],["sent","⑤ 문장 빈칸"]];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let unit=6,mode="learn",q=[],i=0,score=0,answered=false,useEnv=false;
+const KEY="readon150-wrong";let wrong={};try{wrong=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+const saveW=()=>{try{localStorage.setItem(KEY,JSON.stringify(wrong))}catch(e){}};
+const isLong=w=>w.w.replace(/ /g,"").length>=7;
+let VO=[];const loadV=()=>{try{VO=speechSynthesis.getVoices()||[]}catch(e){}};try{loadV();speechSynthesis.addEventListener("voiceschanged",loadV)}catch(e){}
+function noTTS(t){const m=document.getElementById("ttsMsg");if(!m)return;const w=(t||"").split(/[.!?]/)[0].trim();
+m.innerHTML='<b>소리가 안 나오나요?</b> ① 휴대폰·태블릿의 <b>무음 모드</b>를 끄고 음량을 올려 보세요. ② 이 페이지를 HTML 파일로 내려받아 <b>크롬·사파리·엣지</b>에서 열어 보세요.'+(w&&w.split(" ").length<=3?' ③ <a href="https://en.dict.naver.com/#/search?query='+encodeURIComponent(w)+'" target="_blank" rel="noopener">네이버 영어사전에서 「'+w.replace(/[<>&"]/g,"")+'」 발음 듣기</a>':'');m.hidden=false;m.onclick=e=>{if(e.target.tagName!=='A')m.hidden=true}}
+function speak(t,r){if(!("speechSynthesis" in window)||typeof SpeechSynthesisUtterance==="undefined"){noTTS(t);return}
+try{const S=window.speechSynthesis;if(S.speaking||S.pending)S.cancel();if(!VO.length)loadV();
+const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=r||.85;u.volume=1;
+const v=VO.find(v=>/^en[-_]US/i.test(v.lang))||VO.find(v=>/^en/i.test(v.lang));if(v)u.voice=v;
+let ok=false;u.onstart=()=>{ok=true;const m=document.getElementById("ttsMsg");if(m)m.hidden=true};
+u.onerror=e=>{if(e.error!=="canceled"&&e.error!=="interrupted")noTTS(t)};
+S.speak(u);S.resume();setTimeout(()=>{if(!ok&&!S.speaking)noTTS(t)},2000)}catch(e){noTTS(t)}}
+const shuffle=a=>{a=a.slice();for(let j=a.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[a[j],a[k]]=[a[k],a[j]]}return a};
+const chunks=w=>w.c.map((c,j)=>`<span class="p${j%2}">${esc(c)}</span>`).join('<span class="dot">·</span>');
+function pool(){let ws=useEnv?Object.values(wrong):D[unit].words.map(w=>({...w,u:unit}));if($("#longOnly").checked)ws=ws.filter(isLong);return ws}
+function drawUnits(){$("#units").innerHTML=Object.keys(D).map(u=>`<button class="chip" data-u="${u}" aria-pressed="${!useEnv&&+u===unit}">유닛 ${u}</button>`).join("");}
+function drawModes(){$("#modes").innerHTML=MODES.map(([m,n])=>`<button class="chip tab" data-m="${m}" aria-pressed="${m===mode}">${n}</button>`).join("");}
+function drawEnv(){const ws=Object.values(wrong);$("#env").innerHTML=`<h2>틀린 단어 봉투 (${ws.length}개)</h2>`+(ws.length?`<div class="tags">${ws.map(w=>`<span>${esc(w.w)}</span>`).join("")}</div><div class="row"><button class="btn" id="envGo">틀린 단어만 다시 풀기</button><button class="btn g" id="envClr">봉투 비우기</button></div>`:`<p>③~⑤에서 틀린 단어가 여기에 모여요. 다음 날 이것만 다시 풀면 돼요.</p>`);}
+function start(){const ws=pool();i=0;score=0;q=mode==="learn"?ws:shuffle(ws);render()}
+function head(){const u=useEnv?"틀린 단어 봉투":`유닛 ${unit} · ${esc(D[unit].title)}`;return `<p class="unitname">${u}</p>`+(mode==="learn"?"":`<div class="meta"><span>${i+1} / ${q.length}</span><span>맞힌 개수 ${score}</span></div><div class="bar"><i style="width:${i/q.length*100}%"></i></div>`)}
+function render(){answered=false;const st=$("#stage");
+ if(!q.length){st.innerHTML=head()+`<p>여기에는 단어가 없어요. 다른 유닛을 고르거나 '긴 단어만'을 꺼 보세요.</p>`;return}
+ if(mode==="learn"){st.innerHTML=head()+`<div class="list">${q.map((w,j)=>`<div class="li"><button class="say" data-say="${j}" aria-label="${esc(w.w)} 듣기">▶</button><div><div class="w">${chunks(w)}${isLong(w)?'<span class="long">긴 단어</span>':""}</div><div class="k">${esc(w.k)}</div></div></div>`).join("")}</div>`;return}
+ if(i>=q.length){st.innerHTML=head().replace(/<div class="meta">[\s\S]*$/,"")+`<div class="done"><p>다 풀었어요!</p><p class="score">${score} / ${q.length}</p><div class="row" style="justify-content:center"><button class="btn" id="again">다시 풀기</button></div></div>`;return}
+ const w=q[i];let body="";
+ if(mode==="chunk"){const k=w.c.length>1?Math.floor(Math.random()*w.c.length):0;w._k=k;
+  const shown=w.c.map((c,j)=>j===k?`<input class="ans ch" id="in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="빠진 덩어리">`:`<span class="p${j%2}">${esc(c)}</span>`).join('<span class="dot">·</span>');
+  body=`<p class="ko">${esc(w.k)}</p><div class="big" style="display:flex;flex-wrap:wrap;align-items:center;gap:4px">${shown}</div><div class="row" style="margin-top:12px"><button class="say" data-say="cur" aria-label="듣기">▶</button><button class="btn" id="ok">확인</button></div>`}
+ if(mode==="spell"){body=`<p class="ko" style="font-size:24px">${esc(w.k)}</p><div class="row" style="margin:6px 0 10px"><button class="say" data-say="cur" aria-label="듣기">▶</button><span class="hint" id="hintOut"></span></div><input class="ans" id="in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="영어 단어 쓰기" placeholder="영어로 써요"><div class="row" style="margin-top:12px"><button class="btn" id="ok">확인</button><button class="btn g" id="hint">덩어리 힌트</button></div>`}
+ if(mode==="mean"){const all=Object.values(D).flatMap(x=>x.words).filter(x=>x.w!==w.w);const opts=shuffle([w.k,...shuffle(all).slice(0,3).map(x=>x.k)]);
+  body=`<div class="row"><div class="big">${esc(w.w)}</div><button class="say" data-say="cur" aria-label="듣기">▶</button></div><div class="choices">${opts.map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`}
+ if(mode==="sent"){const re=new RegExp(w.w.replace(/ /g,"\\s"),"i");const parts=w.s.split(re);
+  body=`<p class="ko">${esc(w.k)}</p><p class="sent" style="font-size:22px;color:var(--ink)">${esc(parts[0])}<input class="ans ch" id="in" style="width:200px" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="빈칸">${esc(parts.slice(1).join(w.w))}</p><div class="row" style="margin-top:12px"><button class="btn" id="ok">확인</button><button class="btn g" id="hint">첫 덩어리 보기</button><span class="hint" id="hintOut"></span></div>`}
+ st.innerHTML=head()+body+`<p class="fb" id="fb"></p><div id="next"></div>`;
+ const inp=$("#in");if(inp){inp.focus();inp.addEventListener("keydown",e=>{if(e.key==="Enter"){answered?go():check()}})}
+ if(mode==="spell")speak(w.w)}
+function result(ok,show){const w=q[i];answered=true;const fb=$("#fb");
+ if(ok){score++;fb.className="fb ok";fb.innerHTML="⭕ 정답! "+(mode==="mean"?"":`<span style="font-family:Nunito">${chunks(w)}</span>`);if(useEnv&&wrong[w.w]){delete wrong[w.w];saveW()}}
+ else{fb.className="fb no";fb.innerHTML=`정답은 <span style="font-family:Nunito;font-size:20px">${chunks(w)}</span> · 봉투에 넣었어요`;wrong[w.w]={...w,u:w.u||unit};saveW()}
+ if(mode!=="mean")speak(w.w);$("#next").innerHTML=`<button class="btn" id="nx" style="margin-top:8px">다음 →</button>`;$("#nx").focus();drawEnv()}
+function check(){if(answered)return;const w=q[i];const v=($("#in").value||"").trim().toLowerCase().replace(/\s+/g," ");if(!v)return;
+ const target=mode==="chunk"?w.c[w._k]:w.w;result(v===target.toLowerCase())}
+function go(){i++;render()}
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.u){unit=+t.dataset.u;useEnv=false;drawUnits();start();return}
+ if(t.dataset.m){mode=t.dataset.m;drawModes();start();return}
+ if(t.dataset.say!==undefined){const w=t.dataset.say==="cur"?q[i]:q[+t.dataset.say];speak(mode==="learn"?w.w+". "+w.s:w.w);return}
+ if(t.id==="ok")check();else if(t.id==="nx")go();else if(t.id==="again")start();
+ else if(t.id==="hint"){const w=q[i];$("#hintOut").textContent=mode==="spell"?w.c.map(c=>"_".repeat(c.length)).join(" · "):w.c[0]+"…"}
+ else if(t.id==="envGo"){useEnv=true;if(mode==="learn"){mode="spell";drawModes()}drawUnits();start()}
+ else if(t.id==="envClr"){wrong={};saveW();drawEnv();if(useEnv){useEnv=false;drawUnits();start()}}
+ else if(t.dataset.o!==undefined&&mode==="mean"&&!answered){const ok=t.dataset.o===q[i].k;document.querySelectorAll(".choices button").forEach(b=>{if(b.dataset.o===q[i].k)b.classList.add("ok")});if(!ok)t.classList.add("no");result(ok)}});
+$("#longOnly").addEventListener("change",start);
+drawUnits();drawModes();drawEnv();start();
+}</script></body></html>
