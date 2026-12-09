@@ -8,6 +8,8 @@
 - 파일 이름: `학년-학기_단원_제목.확장자`. 한글 이름 그대로 써도 돼요.
 - 수학 학습지는 화면용 HTML과 A4 인쇄용 PDF 두 가지로 만드는 게 기본이에요.
 - 만든 뒤에는 꼭 `index.html`의 `ITEMS`에 항목을 추가해요. 목록에 없으면 사용자가 못 찾아요.
+- 앱(PWA)으로 설치돼서 쓰여요. 파일을 추가·수정하면 `sw.js`의 `VERSION`을 하나 올리고, 화면용 HTML은 `sw.js`의 `FILES`에도 넣어요 (인터넷 없이도 열리게).
+- 아이콘은 `python3 tools/make_icons.py`로 만들어요 (`icons/`).
 - 개념노트·백지테스트는 `node tools/concept-notes/build.js [단원]`으로 만들어요 (결과: `math/concept-notes/`).
 - 화면용 HTML은 파일 하나로 끝나게 만들고, 외부 서버나 Claude 전용 기능에 기대지 않아요.
 

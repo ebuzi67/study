@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>우리 집 학습지 모음</title>
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#1e3a8a">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="학습지 모음">
 <style>
   :root { --deep:#1e3a8a; --blue:#2563eb; --sky:#e0ecff; --bg:#f3f7ff; --line:#d5e0f2; --ink:#1f2937; --mute:#64748b; }
   * { box-sizing:border-box; }
@@ -14,6 +20,14 @@
   header .in { max-width:900px; margin:0 auto; }
   header h1 { margin:0; font-size:26px; }
   header p { margin:6px 0 0; opacity:.9; font-size:15px; }
+  header .in { display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  header .txt { flex:1; min-width:220px; }
+  .install { display:none; border:0; background:#fff; color:var(--deep); font:inherit; font-weight:800;
+             font-size:15px; padding:10px 16px; border-radius:12px; cursor:pointer; box-shadow:0 2px 8px #0003; }
+  .install.show { display:inline-block; }
+  .ios-tip { display:none; max-width:900px; margin:10px auto 0; padding:10px 14px; background:#fff7e6; color:#92400e;
+             border-radius:12px; font-size:14px; line-height:1.5; }
+  .ios-tip.show { display:block; }
   .bar { position:sticky; top:0; z-index:5; background:#fff; border-bottom:1px solid var(--line); }
   .bar .in { max-width:900px; margin:0 auto; padding:10px 16px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
   .tab { border:2px solid var(--blue); background:#fff; color:var(--blue); font:inherit; font-weight:700;
@@ -51,9 +65,13 @@
 </head>
 <body>
 <header><div class="in">
-  <h1>📚 우리 집 학습지 모음</h1>
-  <p>과목을 고르고, 인쇄할 땐 PDF · 태블릿으로 풀 땐 화면에서 풀기를 눌러요.</p>
+  <div class="txt">
+    <h1>📚 우리 집 학습지 모음</h1>
+    <p>과목을 고르고, 인쇄할 땐 PDF · 태블릿으로 풀 땐 화면에서 풀기를 눌러요.</p>
+  </div>
+  <button class="install" id="install">⬇ 앱으로 설치</button>
 </div></header>
+<div class="ios-tip" id="iosTip">📱 아이폰·아이패드에서는 Safari 아래쪽 <b>공유 버튼(□↑)</b> → <b>홈 화면에 추가</b>를 누르면 앱처럼 쓸 수 있어요.</div>
 
 <div class="bar"><div class="in" id="tabs">
   <input class="search" id="q" type="search" placeholder="🔍 단원·제목 찾기">
@@ -89,8 +107,6 @@ const GROUPS = {
     desc:'태블릿에서 바로 풀고 채점까지 되는 학습지예요.' },
   'math-problem': { subject:'math', title:'수학 · 개념과 문제 학습지 (PDF)',
     desc:'개념 정리와 문제가 함께 있는 인쇄용 학습지예요.' },
-  'math-claude':  { subject:'math', title:'수학 · 기록과 관리 (Claude)',
-    desc:'기록이 Claude에 저장되는 도구예요. 엄마 계정으로 로그인한 기기에서 열려요.' },
   'english-screen': { subject:'english', title:'영어 · 리드온150 학습지',
     desc:'영어학원 교재 EiE Read On 150에 맞춘 학습지예요.' },
   'history-claude': { subject:'history', title:'역사',
@@ -117,10 +133,6 @@ const ITEMS = [
   { group:'math-problem', grade:'5-1', title:'사각형의 넓이', note:'직사각형 · 평행사변형 개념과 문제', links:[['pdf','math/problems/사각형의넓이_개념과문제.pdf']] },
   { group:'math-problem', grade:'5-1', title:'삼각형의 밑변과 높이 짝꿍 찾기', links:[['pdf','math/problems/삼각형_밑변과높이_짝꿍찾기.pdf']] },
   { group:'math-problem', grade:'5-1', title:'밑변이 2배면 넓이도 2배', note:'높이가 같은 짝 찾기', links:[['pdf','math/problems/밑변2배_넓이2배_높이가같은짝찾기.pdf']] },
-
-  // 수학 · Claude에서 관리
-  { group:'math-claude', grade:'기록', title:'오답유형노트', note:'틀린 이유 기록 · 다시 풀기 관리', links:[['claude','https://claude.ai/artifact/AG7tgNWrdCX7FXGfF5U7Xi']] },
-  { group:'math-claude', grade:'관리', title:'수학 학습 관리표', note:'교재 현황 · 주간 점검', links:[['claude','https://claude.ai/artifact/4LwPeUJboBe9nufsWWPYrv']] },
 
   // 영어
   { group:'english-screen', grade:'주간', title:'리드온150 연계 주간 학습지 (꿀벌의 춤)', links:[['screen','english/screen/리드온150_주간학습지_꿀벌의춤.html']] },
@@ -184,6 +196,25 @@ function render() {
   if (!shown) main.appendChild(el('p', 'empty', '찾는 학습지가 없어요. 다른 낱말로 찾아보세요.'));
 }
 render();
+
+/* ── 앱으로 설치 ── */
+const installBtn = document.getElementById('install');
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+let deferred = null;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault(); deferred = e;
+  if (!standalone) installBtn.classList.add('show');
+});
+installBtn.addEventListener('click', async () => {
+  if (!deferred) return;
+  deferred.prompt();
+  await deferred.userChoice;
+  deferred = null; installBtn.classList.remove('show');
+});
+window.addEventListener('appinstalled', () => installBtn.classList.remove('show'));
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+if (isIOS && !standalone) document.getElementById('iosTip').classList.add('show');
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
 </html>
