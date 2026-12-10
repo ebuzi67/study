@@ -2,7 +2,7 @@
 // - 목록 화면과 화면용 학습지는 미리 저장해 두어 인터넷이 끊겨도 열려요.
 // - PDF는 한 번 연 것만 저장해 둬요 (모두 미리 받으면 용량이 커서).
 // 학습지를 추가하거나 고치면 VERSION 숫자를 하나 올려요.
-const VERSION = 11;
+const VERSION = 12;
 const PREFIX = 'study-';
 const CACHE = `${PREFIX}v${VERSION}`;
 const FILES = [
@@ -11,6 +11,7 @@ const FILES = [
   'math/screen/5-1_자연수의혼합계산_연산기호넣기_검산계단.html',
   'math/screen/5-1_2단원_약수와배수_짝꿍문제.html',
   'math/screen/5-1_3단원_규칙과대응_짝꿍문제.html',
+  'math/screen/5-2_2단원_분수의곱셈_짝꿍문제.html',
   'math/screen/5-2_5단원_직육면체_근거쓰기.html',
   'math/screen/수학_학습관리표.html',
   'english/screen/리드온150_주간학습지_꿀벌의춤.html',
