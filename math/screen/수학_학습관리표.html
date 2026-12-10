@@ -63,6 +63,19 @@
   .check-row .t small::before { content:"→ "; }
   .judge { font-size:13px; font-weight:800; white-space:nowrap; }
   .judge.keep { color:var(--x); } .judge.habit { color:var(--tri); } .judge.up { color:var(--ok); }
+  /* 교재 현황: 상태별 모양 */
+  tr.st-doing td:first-child { box-shadow: inset 4px 0 0 var(--blue); }
+  tr.st-before td { background:#fffbea; }
+  tr.st-done td, tr.st-done td input, tr.st-done td select, tr.st-done td textarea { color:#94a3b8; }
+  tr.st-done td:first-child input { padding-left:22px; }
+  tr.st-done td:first-child { position:relative; }
+  tr.st-done td:first-child::before { content:'✓'; position:absolute; left:10px; top:11px; color:var(--ok); font-weight:800; }
+  tr.done-toggle td { padding:0; }
+  .done-btn { width:100%; border:0; background:#f1f5f9; color:var(--mute); font:inherit; font-size:14px; font-weight:700; padding:10px; cursor:pointer; text-align:left; border-radius:8px; }
+  .done-btn:hover { background:#e2e8f0; color:var(--deep); }
+  .rate { font-size:13px; font-weight:700; white-space:nowrap; padding:12px 4px 4px; }
+  .rate .na { color:#cbd5e1; font-weight:400; }
+  tr.st-done .rate span { color:#94a3b8 !important; }
   .sortbtn { border:0; background:none; font:inherit; font-weight:800; color:var(--deep); cursor:pointer; padding:0; white-space:nowrap; }
   .sortbtn span { font-size:12px; color:var(--blue); background:#fff; border-radius:6px; padding:1px 5px; margin-left:2px; }
   .sortbtn:hover span { background:var(--blue); color:#fff; }
@@ -93,10 +106,10 @@
   <!-- 교재 현황 -->
   <section id="tab-books">
     <h2>교재 현황</h2>
-    <p class="desc">지금 푸는 교재를 한 줄씩 적어요. 상태가 바뀌면 바로 고쳐요.</p>
+    <p class="desc">지금 푸는 교재를 한 줄씩 적어요. 상태가 바뀌면 바로 고쳐요. <b>오답률</b>은 단원별 오답 기록에서 같은 과정·교재 줄을 모아 보여 줘요.</p>
     <div class="card scroll"><table>
       <thead><tr><th style="width:120px"><button class="sortbtn" data-sort="books" title="과정순으로 정렬">과정 <span>⇅</span></button></th><th style="width:270px">교재</th><th style="width:80px">하는 곳</th>
-        <th style="width:130px">역할</th><th style="width:90px">상태</th><th>메모</th><th style="width:36px"></th></tr></thead>
+        <th style="width:130px">역할</th><th style="width:100px">상태</th><th style="width:150px">오답률</th><th>메모</th><th style="width:36px"></th></tr></thead>
       <tbody id="booksBody"></tbody>
     </table></div>
     <div class="btns"><button class="btn main" id="addBook">＋ 교재 추가</button></div>
@@ -292,18 +305,76 @@ function delCell(list, i, rerender, what) {
 }
 
 /* ── 교재 현황 ── */
-function renderBooks() {
-  const body = document.getElementById('booksBody'); body.innerHTML = '';
-  if (!S.books.length) body.appendChild(el('tr', null, [el('td', { colspan:'7', class:'desc', text:'아직 적은 교재가 없어요. 아래 ＋ 교재 추가를 눌러요.' })]));
-  S.books.forEach((b, i) => body.appendChild(el('tr', null, [
-    cellInput(b, 'grade', { list:'gradeList', placeholder:'예: 5-1' }),
-    cellInput(b, 'book', { list:'bookList', placeholder:'예: 쎈B' }),
+/* 교재 이름 맞추기: 띄어쓰기와 (출판사) 같은 괄호는 빼고 비교해요 */
+function normBook(n) { return String(n || '').replace(/\([^)]*\)/g, '').replace(/\s+/g, '').toLowerCase(); }
+/* 단원별 오답 기록을 과정+교재별로 모아요 (△·✗를 적은 단원만) */
+function bookRates() {
+  const m = {};
+  S.errors.forEach(r => {
+    if ((r.tri === '' || r.tri == null) && (r.x === '' || r.x == null)) return;
+    const k = String(r.grade || '').trim() + '|' + normBook(r.book);
+    const g = m[k] || (m[k] = { n:0, tri:0, x:0, total:0, rTri:0, rX:0 });
+    g.n++; g.tri += +r.tri || 0; g.x += +r.x || 0;
+    if (+r.total > 0) { g.total += +r.total; g.rTri += +r.tri || 0; g.rX += +r.x || 0; }
+  });
+  return m;
+}
+function rateCell(b, rates) {
+  const g = rates[String(b.grade || '').trim() + '|' + normBook(b.book)];
+  const td = el('td', { class:'rate' });
+  if (!g) { td.appendChild(el('span', { class:'na', text:'기록 없음' })); return td; }
+  const pct = v => (Math.round(v * 10) / 10) + '%';
+  if (g.total > 0) {
+    td.title = `${g.n}단원 · ${g.total}문제 기준`;
+    td.appendChild(el('span', { class:'tri', text:'△ ' + pct(g.rTri / g.total * 100) }));
+    td.appendChild(document.createTextNode(' · '));
+    td.appendChild(el('span', { class:'x', text:'✗ ' + pct(g.rX / g.total * 100) }));
+  } else {
+    td.title = `${g.n}단원 기준 (문제 수 없음)`;
+    td.appendChild(el('span', { class:'tri', text:'△ ' + (g.tri / g.n).toFixed(1) }));
+    td.appendChild(document.createTextNode(' · '));
+    td.appendChild(el('span', { class:'x', text:'✗ ' + (g.x / g.n).toFixed(1) }));
+    td.appendChild(el('span', { class:'na', text:' /단원' }));
+  }
+  return td;
+}
+let showDone = false;
+function bookRow(b, rates) {
+  const cls = b.status === '완료' ? 'st-done' : b.status === '시작 전' ? 'st-before' : 'st-doing';
+  return el('tr', { class: cls }, [
+    cellInput(b, 'grade', { list:'gradeList', placeholder:'예: 5-1', after: () => refreshRates() }),
+    cellInput(b, 'book', { list:'bookList', placeholder:'예: 쎈B', after: () => refreshRates() }),
     cellInput(b, 'place', { select:['', '학원', '집'] }),
     cellInput(b, 'role', { list:'roleList' }),
-    cellInput(b, 'status', { select:['시작 전', '진행 중', '완료'] }),
+    cellInput(b, 'status', { select:['시작 전', '진행 중', '완료'], after: renderBooks }),
+    rateCell(b, rates),
     cellInput(b, 'memo', { area:true }),
-    delCell(S.books, i, renderBooks, '교재'),
-  ])));
+    delCell(S.books, S.books.indexOf(b), renderBooks, '교재'),
+  ]);
+}
+/* 과정·교재를 고치는 동안에는 줄을 다시 그리지 않고 오답률 칸만 바꿔요 (입력 중 커서가 튀지 않게) */
+function refreshRates() {
+  const rates = bookRates();
+  document.querySelectorAll('#booksBody tr[data-i]').forEach(tr => {
+    const b = S.books[+tr.dataset.i]; if (!b) return;
+    const old = tr.querySelector('td.rate'); if (old) old.replaceWith(rateCell(b, rates));
+  });
+}
+function renderBooks() {
+  const body = document.getElementById('booksBody'); body.innerHTML = '';
+  if (!S.books.length) { body.appendChild(el('tr', null, [el('td', { colspan:'8', class:'desc', text:'아직 적은 교재가 없어요. 아래 ＋ 교재 추가를 눌러요.' })])); return; }
+  const rates = bookRates();
+  const active = S.books.filter(b => b.status !== '완료');
+  const done = S.books.filter(b => b.status === '완료');
+  const add = b => { const tr = bookRow(b, rates); tr.dataset.i = S.books.indexOf(b); body.appendChild(tr); };
+  active.forEach(add);
+  if (!active.length) body.appendChild(el('tr', null, [el('td', { colspan:'8', class:'desc', text:'지금 푸는 교재가 없어요.' })]));
+  if (done.length) {
+    body.appendChild(el('tr', { class:'done-toggle' }, [el('td', { colspan:'8' }, [
+      el('button', { class:'done-btn', text: (showDone ? '▴ 완료한 교재 접기' : '▾ 완료한 교재 ' + done.length + '권 보기'),
+                     onclick: () => { showDone = !showDone; renderBooks(); } })])]));
+    if (showDone) done.forEach(add);
+  }
   fitAll();
 }
 document.getElementById('addBook').onclick = () => { S.books.push({ grade:'', book:'', place:'', role:'', status:'진행 중', memo:'' }); save(); renderBooks(); };
@@ -449,6 +520,7 @@ document.querySelectorAll('.sortbtn').forEach(btn => btn.addEventListener('click
 document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === t));
   ['books', 'weekly', 'errors', 'backup'].forEach(id => document.getElementById('tab-' + id).classList.toggle('hidden', id !== t.dataset.tab));
+  if (t.dataset.tab === 'books') renderBooks();
   fitAll();
 }));
 
