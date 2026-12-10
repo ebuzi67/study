@@ -95,7 +95,7 @@
     <h2>교재 현황</h2>
     <p class="desc">지금 푸는 교재를 한 줄씩 적어요. 상태가 바뀌면 바로 고쳐요.</p>
     <div class="card scroll"><table>
-      <thead><tr><th style="width:120px">과정</th><th style="width:270px"><button class="sortbtn" data-sort="books" title="교재 이름순으로 정렬">교재 <span>⇅</span></button></th><th style="width:80px">하는 곳</th>
+      <thead><tr><th style="width:120px"><button class="sortbtn" data-sort="books" title="과정순으로 정렬">과정 <span>⇅</span></button></th><th style="width:270px">교재</th><th style="width:80px">하는 곳</th>
         <th style="width:130px">역할</th><th style="width:90px">상태</th><th>메모</th><th style="width:36px"></th></tr></thead>
       <tbody id="booksBody"></tbody>
     </table></div>
@@ -140,7 +140,7 @@
       판단 (문제 수 대비): ✗ 5% 이상 → 같은 단계 계속 · △ 10% 이상 → 검산·밑줄 습관 잡기 · 둘 다 그보다 적으면 다음 단계로
     </p>
     <div class="card scroll"><table>
-      <thead><tr><th style="width:100px">과정</th><th style="width:90px">난이도</th><th style="width:220px"><button class="sortbtn" data-sort="errors" title="교재 이름순으로 정렬">교재 <span>⇅</span></button></th><th style="width:190px">단원</th><th style="width:75px">문제 수</th>
+      <thead><tr><th style="width:100px"><button class="sortbtn" data-sort="errors" title="과정순으로 정렬">과정 <span>⇅</span></button></th><th style="width:90px">난이도</th><th style="width:220px">교재</th><th style="width:190px">단원</th><th style="width:75px">문제 수</th>
         <th style="width:70px" class="tri">△</th><th style="width:70px" class="x">✗</th><th style="width:140px">△ 이유</th>
         <th style="width:70px">1~2주 뒤<br>다시 풀기</th><th style="width:130px">끝낸 날</th><th style="width:80px">하는 곳</th><th>메모</th><th style="width:36px"></th></tr></thead>
       <tbody id="errorsBody"></tbody>
@@ -415,21 +415,30 @@ function renderSummary() {
   });
 }
 
-/* ── 교재순 정렬 (누를 때마다 가나다순 ↔ 거꾸로) ── */
-const GRADE_ORDER = ['3-1','3-2','4-1','4-2','5-1','5-2','6-1','6-2'];
-function gradeKey(g) { const i = GRADE_ORDER.indexOf(g); return i < 0 ? 99 : i; }
+/* ── 과정순 정렬 (누를 때마다 4-1 → 6-2 ↔ 거꾸로) ──
+   '4-2'처럼 학년-학기는 그 순서대로, '4'·'4학년 도형'처럼 학년만 있으면 그 학년 맨 앞,
+   '분수'·'문장제'처럼 숫자가 없는 과정은 맨 뒤에 둬요. 같은 과정 안에서는 난이도 → 교재 → 단원 번호 순 */
+function gradeKey(g) {
+  g = String(g || '').trim();
+  let m = g.match(/^(\d)\s*-\s*(\d)/); if (m) return +m[1] * 10 + +m[2];
+  m = g.match(/^(\d)/); if (m) return +m[1] * 10;
+  return g ? 900 : 999;
+}
 function unitNum(u) { const m = String(u || '').match(/\d+/); return m ? +m[0] : 999; }
+function levelKey(l) { const i = LEVELS.indexOf(l || ''); return i <= 0 ? 99 : i; }
 const sortDir = { books: 1, errors: 1 };
-function byBook(a, b, d) {
-  return d * (a.book || '').localeCompare(b.book || '', 'ko')
-      || gradeKey(a.grade) - gradeKey(b.grade)
+function byGrade(a, b, d) {
+  return d * (gradeKey(a.grade) - gradeKey(b.grade))
+      || d * String(a.grade || '').localeCompare(String(b.grade || ''), 'ko')
+      || levelKey(a.level) - levelKey(b.level)
+      || (a.book || '').localeCompare(b.book || '', 'ko')
       || unitNum(a.unit) - unitNum(b.unit)
       || String(a.date || '').localeCompare(String(b.date || ''));
 }
 document.querySelectorAll('.sortbtn').forEach(btn => btn.addEventListener('click', () => {
   const t = btn.dataset.sort, d = sortDir[t];
   const list = t === 'books' ? S.books : S.errors;
-  list.sort((a, b) => byBook(a, b, d));
+  list.sort((a, b) => byGrade(a, b, d));
   sortDir[t] = -d;
   btn.querySelector('span').textContent = d === 1 ? '▲' : '▼';
   saveNow();
