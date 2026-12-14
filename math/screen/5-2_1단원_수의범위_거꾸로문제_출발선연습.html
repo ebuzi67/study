@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>수의 범위 거꾸로 문제 · 출발선 연습</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1E3A8A; --blue:#3B82F6; --sky:#DBEAFE; --ice:#F1F7FF;
+  --gold:#F59E0B; --goldbg:#FEF3C7; --ok:#16A34A; --okbg:#DCFCE7; --soft:#FFE4E6;
+  --ink:#1F2937; --muted:#64748B;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Nanum Gothic',system-ui,sans-serif;color:var(--ink);background:var(--ice);-webkit-text-size-adjust:100%}
+h1,h2,h3,.jua{font-family:'Jua','Nanum Gothic',sans-serif;font-weight:400}
+.wrap{max-width:860px;margin:0 auto;padding:16px 16px 80px}
+header.top{background:var(--navy);color:#fff;border-radius:22px;padding:22px 24px;position:relative;overflow:hidden}
+header.top h1{margin:0;font-size:30px}
+header.top p{margin:6px 0 0;opacity:.9;font-size:16px}
+header.top .dots{position:absolute;right:-20px;top:-20px;width:140px;height:140px;border-radius:50%;background:var(--blue);opacity:.45}
+.progress{position:sticky;top:0;z-index:5;background:var(--ice);padding:10px 0 8px}
+.bar{height:16px;border-radius:10px;background:#fff;border:2px solid var(--sky);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--navy));transition:width .4s}
+.progress .lab{display:flex;justify-content:space-between;font-size:15px;margin-top:4px;color:var(--navy);font-weight:700}
+.tip{background:#fff;border:3px solid var(--sky);border-radius:20px;padding:16px 20px;margin:16px 0}
+.tip h2{margin:0 0 8px;color:var(--navy);font-size:22px}
+.tip ul,.tip ol{margin:0;padding-left:22px;line-height:1.9;font-size:17px}
+.tip b.g{background:var(--goldbg);padding:1px 6px;border-radius:6px}
+.tip b.b{background:var(--sky);padding:1px 6px;border-radius:6px}
+.dot{display:inline-block;width:16px;height:16px;border-radius:50%;border:3px solid var(--navy);vertical-align:-2px;background:#fff}
+.dot.f{background:var(--navy)}
+.gb{display:inline-flex;align-items:center;justify-content:center;width:1.25em;height:1.25em;border-radius:50%;border:2px solid currentColor;font-family:'Jua';font-size:.85em;line-height:1;vertical-align:.05em;padding-top:.05em}
+.stage{margin-top:28px}
+.stage>h2{font-size:26px;color:var(--navy);margin:0 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.stage>h2 .num{background:var(--navy);color:#fff;border-radius:12px;padding:2px 12px;font-size:20px}
+.stage>p.sub{margin:0 0 12px;color:var(--muted);font-size:16px;line-height:1.6}
+.card{background:#fff;border-radius:20px;padding:18px 18px 16px;margin:14px 0;border:3px solid transparent;box-shadow:0 2px 0 var(--sky)}
+.card.done{border-color:#86EFAC}
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap}
+.qno{font-family:'Jua';background:var(--sky);color:var(--navy);border-radius:10px;padding:3px 10px;font-size:18px}
+.qtxt{font-size:18px;font-weight:700;line-height:1.6}
+.star{font-size:22px;margin-left:auto}
+svg.nl{width:100%;height:auto;display:block;margin:4px 0}
+.steps{display:grid;gap:8px;margin-top:6px}
+.step{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--ice);border-radius:14px;padding:8px 12px;font-size:18px;font-weight:700;color:var(--navy)}
+.step .n{font-family:'Jua';background:var(--navy);color:#fff;border-radius:50%;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:16px}
+.step .ex{color:var(--muted);font-weight:400;font-size:15px}
+.ninput{width:100px;height:52px;font-size:26px;text-align:center;border:3px solid var(--blue);border-radius:14px;font-family:inherit;font-weight:800;color:var(--navy);background:#fff}
+.ninput.big{border-color:var(--gold);background:var(--goldbg)}
+.btn{font-family:'Jua';font-size:20px;min-height:54px;border-radius:14px;border:none;background:var(--sky);color:var(--navy);cursor:pointer;padding:0 18px}
+.btn:active{transform:translateY(2px)}
+.btn.main{background:var(--navy);color:#fff}
+.btn.ghost{background:#fff;border:2px solid var(--sky);font-size:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.choose{background:var(--ice);border-radius:14px;padding:10px 12px;margin:8px 0}
+.choose .lab{font-size:16px;color:var(--navy);font-weight:700;margin-bottom:8px}
+.choose .line{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0;font-size:18px;font-weight:700}
+.opt{font-family:'Jua';font-size:20px;min-height:52px;padding:0 16px;border-radius:30px;border:3px solid var(--sky);background:#fff;color:var(--navy);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.opt.on{border-color:#E11D48}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}
+.msg{font-size:17px;margin-top:10px;line-height:1.6;border-radius:12px;padding:10px 12px;display:none}
+.msg.show{display:block}
+.msg.good{background:var(--okbg);color:#14532D}
+.msg.try{background:var(--soft);color:#881337}
+.msg.hint{background:var(--goldbg);color:#78350F}
+.check{background:var(--ice);border:2px dashed var(--blue);border-radius:16px;padding:12px 14px;margin-top:12px;display:none}
+.check.show{display:block}
+.check h4{margin:0 0 8px;font-family:'Jua';font-weight:400;color:var(--navy);font-size:19px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0;font-size:17px}
+.chip{min-width:40px;height:38px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-weight:800;background:var(--goldbg);border:2px solid var(--gold);font-size:18px;padding:0 6px}
+.legend{font-size:14px;color:var(--muted);margin-top:6px}
+.hidden{display:none}
+.words{width:100%;border-collapse:collapse;margin-top:8px;font-size:17px}
+.words td{border:2px solid var(--sky);padding:8px 10px;text-align:center;background:#fff}
+.words tr:first-child td{background:var(--sky);color:var(--navy);font-weight:800}
+.answers{margin-top:40px}
+.answers summary{font-family:'Jua';font-size:20px;color:var(--navy);cursor:pointer;background:#fff;border-radius:14px;padding:14px 16px;border:2px solid var(--sky)}
+.answers table{width:100%;border-collapse:collapse;background:#fff;margin-top:8px;font-size:15px}
+.answers td,.answers th{border:1px solid var(--sky);padding:8px;vertical-align:top;text-align:left}
+.answers th{background:var(--sky);color:var(--navy)}
+.finish{display:none;text-align:center;background:var(--navy);color:#fff;border-radius:22px;padding:26px;margin-top:24px}
+.finish.show{display:block}
+.finish h2{margin:0;font-size:30px}
+.reset{margin-top:24px;text-align:center}
+@media (max-width:520px){.ninput{width:84px;height:48px;font-size:22px}.step{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="dots"></div>
+  <h1>수의 범위 거꾸로 문제</h1>
+  <p>자연수 개수를 보고 <b>끝 수 <span class="gb">ㄱ</span></b> 찾기 · 출발선 방법 (5-2 수의 범위와 어림하기)</p>
+</header>
+
+<div class="progress"><div class="bar"><i id="barFill"></i></div>
+  <div class="lab"><span id="progTxt">0 / 18 문제</span><span id="starTxt">☆</span></div></div>
+
+<section class="tip">
+  <h2>💡 점 모양 먼저 보기</h2>
+  <ul>
+    <li><span class="dot f"></span> 색칠한 점은 그 수를 <b class="g">넣어요</b>. (세요)</li>
+    <li><span class="dot"></span> 빈 점은 그 수를 <b class="b">빼요</b>. (세지 않아요)</li>
+  </ul>
+</section>
+
+<section class="tip">
+  <h2>🏃 출발선 방법 (3단계)</h2>
+  <ol>
+    <li><b>출발선 찾기</b> · 아는 수가 <span class="dot"></span> 빈 점이면 그 수가 출발선이에요.<br>아는 수가 <span class="dot f"></span> 색칠한 점이면 그 수도 세니까, <b>한 칸 밖</b>이 출발선이에요.</li>
+    <li><b>개수만큼 가기</b> · 출발선에서 개수만큼 가면 <b>마지막으로 센 수</b>예요.<br><span class="gb">ㄱ</span>이 오른쪽이면 <b class="g">+ 개수</b>, 왼쪽이면 <b class="b">− 개수</b>.</li>
+    <li><b><span class="gb">ㄱ</span> 정하기</b> · <span class="gb">ㄱ</span>이 <span class="dot f"></span>이면 마지막으로 센 수가 바로 <span class="gb">ㄱ</span>. <span class="dot"></span>이면 <b>한 칸 더</b> 가요.</li>
+  </ol>
+  <div id="example"></div>
+  <p class="legend" style="font-size:15px">예: 14가 빈 점이라 14가 출발선. 14 + 8 = 22가 마지막으로 센 수. <span class="gb">ㄱ</span>이 빈 점이라 한 칸 더 가서 <b>23</b>.</p>
+</section>
+
+<section class="stage"><h2><span class="num">1단계</span>오른쪽으로 가요</h2>
+  <p class="sub">작은 수부터 시작해요. 눈금을 하나씩 세어 봐도 괜찮아요.</p><div id="s1"></div></section>
+<section class="stage"><h2><span class="num">2단계</span>왼쪽으로 가요</h2>
+  <p class="sub">이번엔 <span class="gb">ㄱ</span>이 왼쪽에 있어요. 출발선에서 <b>거꾸로</b> 개수만큼 빼요.</p><div id="s2"></div></section>
+<section class="stage"><h2><span class="num">3단계</span>아는 수가 색칠한 점이면?</h2>
+  <p class="sub">아는 수도 세는 수라서 출발선이 될 수 없어요. 출발선을 <b>한 칸 밖</b>으로 옮겨요.</p><div id="s3"></div></section>
+<section class="stage"><h2><span class="num">4단계</span>큰 수도 똑같아요</h2>
+  <p class="sub">수가 커져도 하나씩 셀 필요 없어요. 출발선 ± 개수 한 번이면 돼요.</p><div id="s4"></div></section>
+<section class="stage"><h2><span class="num">5단계</span>문장으로 나오면</h2>
+  <p class="sub">먼저 말을 점으로 바꿔요.</p>
+  <table class="words"><tr><td>이상</td><td>이하</td><td>초과</td><td>미만</td></tr>
+  <tr><td><span class="dot f"></span> 넣어요</td><td><span class="dot f"></span> 넣어요</td><td><span class="dot"></span> 빼요</td><td><span class="dot"></span> 빼요</td></tr></table>
+  <div id="s5"></div></section>
+
+<div class="finish" id="finish"><h2>🎉 18문제 모두 해냈어요!</h2><p>출발선 찾고, 개수만큼 가고, 점 보고 정하기. 이제 큰 수도 문제없어요.</p></div>
+
+<details class="answers"><summary>정답과 풀이 (어른용)</summary><div id="ansBox"></div></details>
+<div class="reset"><button class="btn ghost" id="resetBtn">처음부터 다시 풀기</button></div>
+</div>
+
+<script>
+const DATA=[{"id": "1-1", "stage": 1, "K": 3, "side": "R", "kd": "o", "gd": "f", "n": 5, "S": 3, "last": 8, "ans": 8, "first": 4, "end": 8}, {"id": "1-2", "stage": 1, "K": 10, "side": "R", "kd": "o", "gd": "f", "n": 6, "S": 10, "last": 16, "ans": 16, "first": 11, "end": 16}, {"id": "1-3", "stage": 1, "K": 5, "side": "R", "kd": "o", "gd": "o", "n": 4, "S": 5, "last": 9, "ans": 10, "first": 6, "end": 9}, {"id": "1-4", "stage": 1, "K": 20, "side": "R", "kd": "o", "gd": "o", "n": 7, "S": 20, "last": 27, "ans": 28, "first": 21, "end": 27}, {"id": "2-1", "stage": 2, "K": 12, "side": "L", "kd": "o", "gd": "f", "n": 5, "S": 12, "last": 7, "ans": 7, "first": 7, "end": 11}, {"id": "2-2", "stage": 2, "K": 30, "side": "L", "kd": "o", "gd": "f", "n": 8, "S": 30, "last": 22, "ans": 22, "first": 22, "end": 29}, {"id": "2-3", "stage": 2, "K": 15, "side": "L", "kd": "o", "gd": "o", "n": 6, "S": 15, "last": 9, "ans": 8, "first": 9, "end": 14}, {"id": "2-4", "stage": 2, "K": 41, "side": "L", "kd": "o", "gd": "o", "n": 9, "S": 41, "last": 32, "ans": 31, "first": 32, "end": 40}, {"id": "3-1", "stage": 3, "K": 6, "side": "R", "kd": "f", "gd": "f", "n": 5, "S": 5, "last": 10, "ans": 10, "first": 6, "end": 10}, {"id": "3-2", "stage": 3, "K": 18, "side": "R", "kd": "f", "gd": "o", "n": 7, "S": 17, "last": 24, "ans": 25, "first": 18, "end": 24}, {"id": "3-3", "stage": 3, "K": 25, "side": "L", "kd": "f", "gd": "f", "n": 6, "S": 26, "last": 20, "ans": 20, "first": 20, "end": 25}, {"id": "3-4", "stage": 3, "K": 50, "side": "L", "kd": "f", "gd": "o", "n": 10, "S": 51, "last": 41, "ans": 40, "first": 41, "end": 50}, {"id": "4-1", "stage": 4, "K": 127, "side": "R", "kd": "o", "gd": "f", "n": 40, "S": 127, "last": 167, "ans": 167, "first": 128, "end": 167}, {"id": "4-2", "stage": 4, "K": 500, "side": "L", "kd": "o", "gd": "o", "n": 25, "S": 500, "last": 475, "ans": 474, "first": 475, "end": 499}, {"id": "4-3", "stage": 4, "K": 239, "side": "R", "kd": "f", "gd": "o", "n": 35, "S": 238, "last": 273, "ans": 274, "first": 239, "end": 273}, {"id": "4-4", "stage": 4, "K": 360, "side": "L", "kd": "f", "gd": "f", "n": 48, "S": 361, "last": 313, "ans": 313, "first": 313, "end": 360}, {"id": "5-1", "stage": 5, "K": 45, "side": "R", "kd": "o", "gd": "f", "n": 12, "q": "45 초과 ㉠ 이하인 자연수는 모두 12개입니다.", "S": 45, "last": 57, "ans": 57, "first": 46, "end": 57}, {"id": "5-2", "stage": 5, "K": 80, "side": "L", "kd": "o", "gd": "f", "n": 15, "q": "㉠ 이상 80 미만인 자연수는 모두 15개입니다.", "S": 80, "last": 65, "ans": 65, "first": 65, "end": 79}];
+const KEY='study-range-reverse-v1';
+let state=JSON.parse(localStorage.getItem(KEY)||'{}');
+function save(){localStorage.setItem(KEY,JSON.stringify(state));updateProgress();}
+function el(t,c,h){const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+const G='<span class="gb">ㄱ</span>';
+const gtxt=s=>s.replace(/㉠/g,G);
+const DOTW={o:'빈 점',f:'색칠한 점'};
+/* 조사: 숫자 끝 발음 기준 */
+function lastSound(n){const s=String(n);const d=s[s.length-1];if(d==='0')return 'jong';return {1:'l',2:'',3:'jong',4:'',5:'',6:'jong',7:'l',8:'l',9:''}[d]}
+const eun=n=>n+(lastSound(n)===''?'는':'은');
+const ro=n=>n+(lastSound(n)==='jong'?'으로':'로');
+
+/* counted naturals for a given ㉠ value */
+function counted(p,g){const r=[];
+  const lo=p.side==='R'?p.K:g, lod=p.side==='R'?p.kd:p.gd, hi=p.side==='R'?g:p.K, hid=p.side==='R'?p.gd:p.kd;
+  for(let x=Math.max(1,lo);x<=hi;x++){ if((x>lo||lod==='f')&&(x<hi||hid==='f')) r.push(x) }
+  return r;}
+
+/* number line SVG. opts: ticks (bool), labels (bool, show numbers), gval (number to show for ㉠) */
+function nl(p,o={}){
+  const W=640,Y=70,xl=130,xr=510;
+  const leftKnown=p.side==='R';
+  const ld=leftKnown?p.kd:p.gd, rd=leftKnown?p.gd:p.kd;
+  let s=`<svg class="nl" viewBox="0 0 ${W} 150" role="img" aria-label="수직선">`;
+  s+=`<line x1="20" y1="${Y}" x2="${W-20}" y2="${Y}" stroke="#94A3B8" stroke-width="3"/>`;
+  s+=`<line x1="${xl}" y1="${Y}" x2="${xr}" y2="${Y}" stroke="#3B82F6" stroke-width="9" stroke-linecap="round"/>`;
+  if(o.ticks){
+    const a=leftKnown?p.K:p.ans, b=leftKnown?p.ans:p.K, span=b-a;
+    const cnt=o.labels?counted(p,p.ans):[];
+    for(let i=0;i<=span;i++){const v=a+i,x=xl+(xr-xl)*i/span;
+      s+=`<line x1="${x}" y1="${Y-12}" x2="${x}" y2="${Y+12}" stroke="#1E3A8A" stroke-width="2"/>`;
+      if(o.labels&&i>0&&i<span){const isC=cnt.includes(v);
+        s+=`<text x="${x}" y="${Y+34}" text-anchor="middle" font-size="18" font-weight="800" fill="${isC?'#B45309':'#64748B'}">${v}</text>`;
+        if(isC) s+=`<text x="${x}" y="${Y-20}" text-anchor="middle" font-size="13" fill="#B45309">${cnt.indexOf(v)+1}</text>`;}
+    }
+    if(o.labels){const sx=leftKnown?xl:xr; if(p.kd==='o') s+=`<text x="${sx}" y="${Y-40}" text-anchor="middle" font-size="14" font-weight="800" fill="#1E3A8A">출발선</text>`;}
+  }
+  if(!o.ticks||!o.labels) s+=`<g><rect x="${(xl+xr)/2-70}" y="10" width="140" height="30" rx="15" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/><text x="${(xl+xr)/2}" y="31" text-anchor="middle" font-size="17" font-weight="800" fill="#92400E">자연수 ${p.n}개</text></g>`;
+  const dot=(x,d)=>`<circle cx="${x}" cy="${Y}" r="10" fill="${d==='f'?'#1E3A8A':'#fff'}" stroke="#1E3A8A" stroke-width="3.5"/>`;
+  s+=dot(xl,ld)+dot(xr,rd);
+  const gx=leftKnown?xr:xl, kx=leftKnown?xl:xr;
+  s+=`<text x="${kx}" y="${Y+40}" text-anchor="middle" font-size="22" font-weight="800" fill="#1F2937">${p.K}</text>`;
+  s+=`<circle cx="${gx}" cy="${Y+33}" r="14" fill="#fff" stroke="#B45309" stroke-width="2.5"/><text x="${gx}" y="${Y+40}" text-anchor="middle" font-size="18" font-family="Jua,sans-serif" fill="#B45309">ㄱ</text>`;
+  if(o.gval!=null) s+=`<text x="${gx}" y="${Y+68}" text-anchor="middle" font-size="18" font-weight="800" fill="#16A34A">= ${o.gval}</text>`;
+  return s+'</svg>';
+}
+
+function updateProgress(){
+  const total=DATA.length, done=DATA.filter(p=>state[p.id]&&state[p.id].ok).length;
+  document.getElementById('barFill').style.width=(done/total*100)+'%';
+  document.getElementById('progTxt').textContent=done+' / '+total+' 문제';
+  document.getElementById('starTxt').textContent=done?'⭐'.repeat(Math.min(done,5))+(done>5?' ×'+done:''):'☆';
+  document.getElementById('finish').classList.toggle('show',done===total);
+}
+
+function render(p,host){
+  const st=state[p.id]||(state[p.id]={S:'',L:'',g:'',kd:null,gd:null,ok:false});
+  const card=el('div','card'+(st.ok?' done':''));
+  const head=el('div','qhead');head.appendChild(el('span','qno',p.id));head.appendChild(el('span','star',st.ok?'⭐':''));card.appendChild(head);
+  const dir=p.side==='R'?'+':'−';
+  if(p.stage===5){card.appendChild(el('div','qtxt',gtxt(p.q)+' '+G+'에 알맞은 자연수를 구하세요.'))}
+  else card.appendChild(el('div','qtxt',`수직선에 나타낸 수의 범위에 속하는 자연수는 모두 ${p.n}개예요. ${G}은 얼마일까요?`));
+
+  const body=el('div');
+  const lineBox=el('div');
+  function drawLine(){lineBox.innerHTML=nl(p,{ticks:p.stage===1,labels:p.stage===1&&st.ok,gval:st.ok?p.ans:null})}
+
+  /* stage 5: choose dots first */
+  let gate=null;
+  if(p.stage===5){
+    gate=el('div','choose');gate.appendChild(el('div','lab','먼저 골라요: 두 끝은 어떤 점일까요?'));
+    const words={o:p.side==='R'?'초과':'미만',f:'이상·이하'};
+    const want={k:p.kd,g:p.gd};
+    [['k',String(p.K)],['g',G]].forEach(([key,lab])=>{
+      const line=el('div','line');line.appendChild(el('span','',lab+' →'));
+      ['f','o'].forEach(d=>{const b=el('button','opt',`<span class="dot ${d==='f'?'f':''}"></span>${DOTW[d]}`);
+        if(st[key+'d']===d)b.classList.add(d===want[key]?'ok':'on');
+        b.onclick=()=>{st[key+'d']=d;save();line.querySelectorAll('.opt').forEach(x=>x.classList.remove('ok','on'));
+          if(d===want[key]){b.classList.add('ok');msgShow('good','맞아요!')}
+          else{b.classList.add('on');msgShow('try',want[key]==='o'?'초과·미만은 그 수를 <b>빼요</b>. 빈 점이에요.':'이상·이하는 그 수도 <b>넣어요</b>. 색칠한 점이에요.')}
+          gateCheck()};
+        line.appendChild(b)});
+      gate.appendChild(line)});
+    card.appendChild(gate);
+  }
+  body.appendChild(lineBox);
+
+  const steps=el('div','steps');
+  const mk=(n,label,key,ex,big)=>{const d=el('div','step');d.appendChild(el('span','n',n));d.appendChild(el('span','',label));
+    const i=el('input','ninput'+(big?' big':''));i.type='number';i.inputMode='numeric';i.value=st[key]||'';i.setAttribute('aria-label',label.replace(/<[^>]+>/g,''));
+    i.oninput=()=>{st[key]=i.value;save()};d.appendChild(i);if(ex)d.appendChild(el('span','ex',ex));steps.appendChild(d);return i};
+  const iS=mk(1,'출발선','S','');
+  const iL=mk(2,'마지막으로 센 수','L',`(출발선 ${dir} ${p.n})`);
+  const iG=mk(3,G+' =','g','',true);
+  body.appendChild(steps);
+
+  const row=el('div','row');const chk=el('button','btn main','검산하기');const hint=el('button','btn ghost','힌트');
+  row.appendChild(chk);row.appendChild(hint);body.appendChild(row);
+  card.appendChild(body);
+  const msg=el('div','msg');card.appendChild(msg);const ck=el('div','check');card.appendChild(ck);
+  function msgShow(c,h){msg.className='msg show '+c;msg.innerHTML=h}
+  function gateCheck(){if(p.stage!==5)return;const open=st.kd===p.kd&&st.gd===p.gd;body.classList.toggle('hidden',!open);if(open)drawLine()}
+
+  const v=k=>{const x=parseInt(st[k],10);return isNaN(x)?null:x};
+  chk.onclick=()=>{
+    const g=v('g'),S=v('S'),L=v('L');
+    if(g==null){msgShow('hint',G+' 칸에 답을 먼저 써요.');return}
+    const wrongSide=(p.side==='R'&&g<=p.K)||(p.side==='L'&&g>=p.K);
+    ck.innerHTML='';ck.classList.add('show');
+    ck.appendChild(el('h4','',`검산: ${G} = ${ro(g)} 범위를 만들어 세어 봐요`));
+    if(wrongSide){ck.appendChild(el('div','',`${G}은 ${p.side==='R'?p.K+'보다 큰':p.K+'보다 작은'} 수여야 해요.`))}
+    else{const c=counted(p,g);
+      const show=c.length<=12?c:c.slice(0,3).concat(['…'],c.slice(-3));
+      const d=el('div','chips');show.forEach(x=>d.appendChild(el('span',x==='…'?'':'chip',String(x))));ck.appendChild(d);
+      ck.appendChild(el('div','',`세는 수: <b>${c.length?c[0]:'-'}</b>부터 <b>${c.length?c[c.length-1]:'-'}</b>까지 → 모두 <b>${c.length}개</b> (문제는 ${p.n}개)`));
+      ck.appendChild(el('div','legend',c.length>12?'수가 많아서 앞과 뒤 3개씩만 보여요.':'노란 칸이 세는 수예요.'))}
+    if(g===p.ans){st.ok=true;save();card.classList.add('done');head.querySelector('.star').textContent='⭐';drawLine();
+      let extra='';if(S!==p.S||L!==p.last)extra=`<br>출발선은 <b>${p.S}</b>, 마지막으로 센 수는 <b>${p.last}</b>예요.`;
+      msgShow('good',`${p.n}개가 딱 맞아요. 정답이에요! ⭐`+extra);return}
+    st.ok=false;save();
+    let why='';
+    if(S!=null&&S!==p.S) why=p.kd==='f'?`${eun(p.K)} 색칠한 점이라 ${p.K}도 세요. 출발선은 ${p.K} <b>바로 ${p.side==='R'?'앞':'뒤'}</b> 수예요.`:`${eun(p.K)} 빈 점이라 세지 않아요. ${p.K}에 바로 출발선을 그어요.`;
+    else if(L!=null&&L!==p.S+(p.side==='R'?p.n:-p.n)) why=`마지막으로 센 수는 출발선 ${dir} ${p.n}이에요. 다시 계산해 볼까요?`;
+    else if(p.gd==='o'&&g===p.last) why=`${G}이 빈 점이라 ${G}은 세지 않아요. 마지막으로 센 수에서 <b>한 칸 더</b> 가요.`;
+    else if(p.gd==='f'&&Math.abs(g-p.last)===1) why=`${G}이 색칠한 점이라 ${G}도 세요. 마지막으로 센 수가 바로 ${G}이에요.`;
+    else why='위의 검산에서 개수를 문제와 비교해 볼까요? 힌트를 봐도 좋아요.';
+    msgShow('try',why);
+  };
+  hint.onclick=()=>{
+    const a=p.kd==='o'?`① ${eun(p.K)} 빈 점 → 세지 않아요. 출발선은 <b>${p.K}</b>.`:`① ${eun(p.K)} 색칠한 점 → ${p.K}도 세요. 출발선은 ${p.K} 바로 ${p.side==='R'?'앞':'뒤'} 수.`;
+    const b=`② ${G}이 ${p.side==='R'?'오른쪽':'왼쪽'} → 출발선 <b>${dir} ${p.n}</b>.`;
+    const c=p.gd==='f'?`③ ${G}이 색칠한 점 → 마지막으로 센 수가 ${G}.`:`③ ${G}이 빈 점 → 한 칸 더 ${p.side==='R'?'(+1)':'(−1)'}.`;
+    msgShow('hint',a+'<br>'+b+'<br>'+c)};
+  host.appendChild(card);
+  drawLine();
+  if(p.stage===5){gateCheck()}
+}
+
+function renderAnswers(){
+  let h='<table><tr><th>번호</th><th>정답</th><th>풀이 (출발선 → 마지막으로 센 수 → ㄱ)</th></tr>';
+  DATA.forEach(p=>{const dir=p.side==='R'?'+':'−';
+    const s1=p.kd==='o'?`${p.K}(빈 점)이 출발선`:`${p.K}(색칠)도 세니까 출발선은 ${p.S}`;
+    const s3=p.gd==='f'?`ㄱ 색칠 → ${p.ans}`:`ㄱ 빈 점 → 한 칸 더 ${p.ans}`;
+    h+=`<tr><td>${p.id}</td><td><b>${p.ans}</b></td><td>${s1}. ${p.S} ${dir} ${p.n} = ${p.last}. ${s3}. (세는 수 ${p.first}~${p.end})</td></tr>`});
+  document.getElementById('ansBox').innerHTML=h+'</table>';
+}
+function renderAll(){
+  for(let i=1;i<=5;i++)document.getElementById('s'+i).innerHTML='';
+  DATA.forEach(p=>render(p,document.getElementById('s'+p.stage)));
+  const ex={K:14,side:'R',kd:'o',gd:'o',n:8,ans:23};
+  document.getElementById('example').innerHTML=nl(ex,{ticks:true,labels:true,gval:23});
+  renderAnswers();updateProgress();
+}
+document.getElementById('resetBtn').onclick=()=>{if(confirm('푼 기록을 모두 지우고 처음부터 할까요?')){state={};save();renderAll();window.scrollTo(0,0)}};
+renderAll();
+</script>
+</body>
+</html>
