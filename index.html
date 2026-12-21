@@ -114,6 +114,8 @@ const GROUPS = {
     desc:'왕수학 실력 문제를 단원별로 모은 인쇄용 문제지예요. 정답·해설은 PDF 뒤쪽에 있어요.' },
   'english-screen': { subject:'english', title:'영어 · 리드온150 학습지',
     desc:'영어학원 교재 EiE Read On 150에 맞춘 학습지예요.' },
+  'english-ro3':   { subject:'english', title:'영어 · 리드온150 3권 유닛별 학습지',
+    desc:'리드온150 세 번째 책 유닛 1~8 학습지예요. 책을 펴고 단어 → 책 읽기 → 내용 확인 → 읽기 기술 → 말하기·쓰기 순서로 해요. PDF 마지막 쪽은 정답과 근거예요.' },
   'history-claude': { subject:'history', title:'역사',
     desc:'역사 학습 자료예요. 새 학습지를 만들면 여기에 쌓여요.' },
 };
@@ -170,6 +172,16 @@ const ITEMS = [
   // 영어
   { group:'english-screen', grade:'주간', title:'리드온150 연계 주간 학습지 (꿀벌의 춤)', links:[['screen','english/screen/리드온150_주간학습지_꿀벌의춤.html']] },
   { group:'english-screen', grade:'단어', title:'리드온150 단어 연습 (유닛 1~8)', links:[['screen','english/screen/리드온150_단어연습_유닛1-8.html']] },
+
+  // 영어 · 리드온150 3권 유닛별
+  { group:'english-ro3', grade:'U1', title:"Mollog's Riddle (몰로그의 수수께끼)", note:'읽기 기술: 일이 일어난 순서 · 단어 8개', links:[['screen','english/screen/리드온150-3권_유닛1_MollogsRiddle.html'],['pdf','english/print/리드온150-3권_유닛1_MollogsRiddle.pdf']] },
+  { group:'english-ro3', grade:'U2', title:"Mandela's Fight (만델라의 싸움)", note:'읽기 기술: 원인과 결과 · 단어 8개', links:[['screen','english/screen/리드온150-3권_유닛2_MandelasFight.html'],['pdf','english/print/리드온150-3권_유닛2_MandelasFight.pdf']] },
+  { group:'english-ro3', grade:'U3', title:"The Saddest Story (가장 슬픈 이야기)", note:'읽기 기술: 일이 일어난 순서 · 단어 8개', links:[['screen','english/screen/리드온150-3권_유닛3_TheSaddestStory.html'],['pdf','english/print/리드온150-3권_유닛3_TheSaddestStory.pdf']] },
+  { group:'english-ro3', grade:'U4', title:"Beethoven's Ode (베토벤의 송가)", note:'읽기 기술: 핵심 질문 · 단어 8개', links:[['screen','english/screen/리드온150-3권_유닛4_BeethovensOde.html'],['pdf','english/print/리드온150-3권_유닛4_BeethovensOde.pdf']] },
+  { group:'english-ro3', grade:'U5', title:"The Importance of Family (가족의 소중함)", note:'읽기 기술: 중심 생각과 뒷받침 내용 · 단어 8개', links:[['screen','english/screen/리드온150-3권_유닛5_TheImportanceOfFamily.html'],['pdf','english/print/리드온150-3권_유닛5_TheImportanceOfFamily.pdf']] },
+  { group:'english-ro3', grade:'U6', title:"The Butterfly Effect (나비 효과)", note:'읽기 기술: 원인과 결과 · 단어 8개', links:[['screen','english/screen/리드온150-3권_유닛6_TheButterflyEffect.html'],['pdf','english/print/리드온150-3권_유닛6_TheButterflyEffect.pdf']] },
+  { group:'english-ro3', grade:'U7', title:"Susie's Test Trick (수지의 시험 꾀)", note:'읽기 기술: 일이 일어난 순서 · 단어 8개', links:[['screen','english/screen/리드온150-3권_유닛7_SusiesTestTrick.html'],['pdf','english/print/리드온150-3권_유닛7_SusiesTestTrick.pdf']] },
+  { group:'english-ro3', grade:'U8', title:"Body Art? (몸에 하는 예술?)", note:'읽기 기술: 중심 생각과 뒷받침 내용 · 단어 8개', links:[['screen','english/screen/리드온150-3권_유닛8_BodyArt.html'],['pdf','english/print/리드온150-3권_유닛8_BodyArt.pdf']] },
 
   // 역사
   { group:'history-claude', grade:'대화', title:'역사 인물과 대화하기', links:[['claude','https://claude.ai/artifact/FLfRXxncsAnWCpgb4SupPB']] },
