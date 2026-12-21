@@ -9,6 +9,7 @@
 - `math/problems/` 개념 정리와 문제가 함께 있는 인쇄용 PDF
 - `math/archive/` 예전 버전 (목록에는 안 보여요)
 - `english/screen/` 영어 학습지 (HTML)
+- `english/print/` 영어 학습지 인쇄용 PDF
 - `history/` 역사 학습지
 - `tools/concept-notes/` 개념노트·백지테스트 PDF를 만드는 스크립트
 
