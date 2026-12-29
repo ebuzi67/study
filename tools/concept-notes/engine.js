@@ -16,13 +16,13 @@ const line = (a, b, { stroke = C.ink, sw = 2, dash = '' } = {}) =>
   `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round" ${dash ? `stroke-dasharray="${dash}"` : ''}/>`;
 const text = (x, y, s, { size = 14, color = C.ink, anchor = 'middle', weight = 700 } = {}) =>
   `<text x="${x}" y="${y}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" dominant-baseline="middle">${s}</text>`;
-// 라벨: 백지 모드면 빈칸 상자
+// 라벨: 백지 모드면 빈칸 상자 (by, bh: 상자가 다른 글자를 가릴 때 상자의 세로 가운데와 높이)
 let BLANK = false;
 const label = (x, y, s, opt = {}) => {
   if (BLANK && opt.term) {
-    const w = Math.min(opt.maxw || 999, Math.max(44, [...s].length * (opt.size || 14) + 14)), h = (opt.size || 14) + 10;
+    const w = Math.min(opt.maxw || 999, Math.max(44, [...s].length * (opt.size || 14) + 14)), h = opt.bh || (opt.size || 14) + 10, yc = opt.by || y;
     const x0 = opt.anchor === 'start' ? x : opt.anchor === 'end' ? x - w : x - w / 2;
-    return `<rect x="${x0}" y="${y - h / 2}" width="${w}" height="${h}" rx="4" fill="#fff" stroke="${opt.color || C.ink}" stroke-width="1.4" stroke-dasharray="4 3"/>`;
+    return `<rect x="${x0}" y="${yc - h / 2}" width="${w}" height="${h}" rx="4" fill="#fff" stroke="${opt.color || C.ink}" stroke-width="1.4" stroke-dasharray="4 3"/>`;
   }
   return text(x, y, s, opt);
 };
