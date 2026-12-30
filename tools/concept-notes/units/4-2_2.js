@@ -1,6 +1,6 @@
 // 4학년 2학기 2단원 삼각형
 const E = require('../engine');
-const { C, svg, poly, line, text, label, cap, sub, add, mul, unit, mid, rightAngle, xMark, W, H, tick, arc, hl } = E;
+const { C, svg, poly, line, text, label, cap, sub, add, mul, unit, mid, rightAngle, xMark, W, H, tick, arc, hl, isBlank } = E;
 
 const sideLabel = (a, b, s, out = 1, size = 13, color = '#333') => {
   const m = mid(a, b), d = unit(sub(b, a)), n = [d[1] * out, -d[0] * out];
@@ -42,7 +42,7 @@ const figs = {
     s += text(540, 66, '이등변삼각형: 길이가 같은 두 변에 붙은 두 각', { size: 13 });
     s += label(540, 96, '두 각의 크기가 같아요', { size: 15, color: C.red, term: true, maxw: 220 });
     s += text(540, 126, '세 각의 합은 180° → 나머지 한 각', { size: 13, color: '#555' });
-    s += text(540, 152, '180° − 70° − 70° = 40°', { size: 15, color: C.blue });
+    s += text(540, 152, isBlank() ? '180° − □ − □ = 40°' : '180° − 70° − 70° = 40°', { size: 15, color: C.blue });
     return svg(W, H, s);
   },
   equi() {
@@ -148,7 +148,7 @@ const cards = [
       { q: '크기가 같은 두 각이 각각 35°일 때 나머지 한 각은?', a: `180° − 35° − 35° = ${180 - 35 - 35}°` },
       { q: '크기가 같은 두 각이 아닌 나머지 한 각이 100°일 때 크기가 같은 한 각은?', a: `(180° − 100°) ÷ 2 = ${(180 - 100) / 2}°` },
     ],
-    keys: '70° / 70° / 두 각의 크기가 같아요',
+    keys: '70° / 70° / 두 각의 크기가 같아요 / 70° / 70°',
   },
   {
     title: '정삼각형',

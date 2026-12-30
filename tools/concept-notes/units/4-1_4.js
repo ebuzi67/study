@@ -1,6 +1,6 @@
 // 4학년 1학기 4단원 평면도형의 이동
 const E = require('../engine');
-const { C, svg, poly, line, text, label, cap, W, H, grid, dot, hl } = E;
+const { C, svg, poly, line, text, label, cap, W, H, grid, dot, hl, isBlank } = E;
 
 // ---------- 도형 움직이기 (모눈 칸 단위, y는 아래쪽이 +) ----------
 const BASE = [[0, 0], [1, 0], [1, 2], [2, 2], [2, 3], [0, 3]]; // 좌우·상하 대칭이 없는 ㄴ 모양
@@ -50,7 +50,7 @@ const figs = {
     s += label(P(7, 4)[0] + 8, P(7, 4)[1], '위쪽으로 2 cm', { size: 13, color: C.blue, term: true, anchor: 'start', maxw: 110 });
     s += `<rect x="410" y="50" width="340" height="110" rx="10" fill="#fff8d6" stroke="#e6cf6a"/>`;
     s += text(580, 76, '모눈 한 칸 = 1 cm', { size: 14 });
-    s += text(580, 104, '점 ㄱ → 점 ㄴ : 오른쪽 5 cm, 위쪽 2 cm', { size: 13, color: '#555' });
+    if (!isBlank()) s += text(580, 104, '점 ㄱ → 점 ㄴ : 오른쪽 5 cm, 위쪽 2 cm', { size: 13, color: '#555' });
     s += cap(580, 132, '방향과 거리(몇 cm)로 말해요', { size: 14, color: C.red });
     return svg(W, H, s);
   },
